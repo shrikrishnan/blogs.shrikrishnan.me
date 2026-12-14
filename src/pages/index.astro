@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../consts';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE.url}/#blog`,
+  url: `${SITE.url}/`,
+  name: SITE.title,
+  description: SITE.description,
+  inLanguage: 'en',
+  author: { '@id': SITE.personId },
+  publisher: { '@id': SITE.personId },
+  blogPost: posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      url: `${SITE.url}/posts/${post.id}/`,
+      datePublished: post.data.pubDate.toISOString()
+    }))
+};
+---
+
+<BaseLayout title={SITE.title} description={SITE.description} jsonLd={jsonLd}>
+  <h1>Engineering notes</h1>
+  <p class="intro">
+    Java, Quarkus, AWS, Terraform, CI/CD and AI agents, written from my own projects. I am Shrikrishnan, a senior Java
+    backend developer in Chennai. More about me on <a href={SITE.mainSite}>shrikrishnan.me</a>.
+  </p>
+  <p class="label">Latest posts</p>
+  <PostList posts={posts} />
+</BaseLayout>

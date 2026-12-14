@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, tagCounts } from '../../lib/posts';
+
+const tags = tagCounts(await getPosts());
+---
+
+<BaseLayout title="Tags" description="Browse the blog by topic: Java, Quarkus, AWS, Terraform, CI/CD and AI agents.">
+  <h1>Tags</h1>
+  <p class="intro">Browse by topic.</p>
+  {tags.length === 0 ? (
+    <p class="empty">Tags appear here once the first posts are published.</p>
+  ) : (
+    <ul class="tags">
+      {tags.map(([tag, count]) => <li><a href={`/tags/${tag}/`}>#{tag}</a> ({count})</li>)}
+    </ul>
+  )}
+</BaseLayout>

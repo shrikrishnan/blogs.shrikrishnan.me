@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import { SITE } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  updated?: Date;
+  tags?: string[];
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const { title, description, type = 'website', published, updated, tags = [], jsonLd, noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(SITE.ogImage, Astro.site).href;
+const fullTitle = title === SITE.title ? title : `${title} | ${SITE.author}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Posts', current: path === '/' || path.startsWith('/posts/') },
+  { href: '/tags/', label: 'Tags', current: path.startsWith('/tags/') }
+];
+// "<" is escaped so no string can close the script element.
+const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_IN" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    {type === 'article' && <meta property="article:author" content={SITE.mainSite} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <script is:inline>
+      // Runs before first paint so the page does not flash the wrong theme.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('theme'); } catch (e) { }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    {jsonLdHtml && <script type="application/ld+json" set:html={jsonLdHtml} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/">Shrikrishnan B. <span>/ blog</span></a>
+        <nav aria-label="Primary">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+            <li><a href={SITE.mainSite}>shrikrishnan.me</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; {new Date().getFullYear()} {SITE.author}. <a href="/rss.xml">RSS feed</a></p>
+        <p>
+          <a href={SITE.mainSite}>Main site and resume</a>. <a href={SITE.repo} rel="noopener">Source on GitHub</a>. Built with Astro.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        const sync = () => {
+          const dark = document.documentElement.dataset.theme === 'dark';
+          toggle.textContent = dark ? 'Light' : 'Dark';
+          toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        };
+        toggle.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }
+          sync();
+        });
+        sync();
+      }
+    </script>
+  </body>
+</html>
