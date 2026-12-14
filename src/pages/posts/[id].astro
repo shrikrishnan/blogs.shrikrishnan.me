@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { formatDate, getPosts, readingMinutes, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const url = `${SITE.url}/posts/${post.id}/`;
+const updated = post.data.updatedDate ?? post.data.pubDate;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#post`,
+  headline: post.data.title,
+  description: post.data.description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: updated.toISOString(),
+  inLanguage: 'en',
+  keywords: post.data.tags.join(', '),
+  image: `${SITE.url}${SITE.ogImage}`,
+  author: { '@id': SITE.personId },
+  publisher: { '@id': SITE.personId },
+  isPartOf: { '@id': `${SITE.url}/#blog` }
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  published={post.data.pubDate}
+  updated={updated}
+  tags={post.data.tags}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="article-head">
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {' · '}{readingMinutes(post)} min read
+        {post.data.draft && <span class="draft">draft</span>}
+      </p>
+      <h1>{post.data.title}</h1>
+      {post.data.tags.length > 0 && (
+        <ul class="tags">
+          {post.data.tags.map((tag) => <li><a href={`/tags/${tag}/`}>#{tag}</a></li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="article-foot">
+      <p>
+        Written by <a href={SITE.mainSite}>{SITE.author}</a>, senior Java backend developer in Chennai.
+        <a href="/">All posts</a>
+      </p>
+    </footer>
+  </article>
+</BaseLayout>

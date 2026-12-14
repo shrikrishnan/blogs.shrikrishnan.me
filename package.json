@@ -1,0 +1,20 @@
+{
+  "name": "blogs-shrikrishnan-me",
+  "private": true,
+  "type": "module",
+  "description": "Engineering blog of Shrikrishnan Balakrishnan, built with Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^6.4.8"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4"
+  }
+}

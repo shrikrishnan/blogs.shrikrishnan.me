@@ -1,0 +1,32 @@
+---
+import { formatDate, readingMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="empty">No posts yet. The first ones are on their way.</p>
+) : (
+  <ol class="post-list">
+    {posts.map((post) => (
+      <li>
+        <p class="meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {' · '}{readingMinutes(post)} min read
+          {post.data.draft && <span class="draft">draft</span>}
+        </p>
+        <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+        <p>{post.data.description}</p>
+        {post.data.tags.length > 0 && (
+          <ul class="tags">
+            {post.data.tags.map((tag) => <li><a href={`/tags/${tag}/`}>#{tag}</a></li>)}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+)}
