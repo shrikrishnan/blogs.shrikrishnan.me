@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Three ways to make sure the next workflow runs</title>
+  <desc id="d">Way 1: put both steps in one workflow as two jobs, the second one with needs. Way 2: workflow A starts workflow B directly with gh workflow run, because workflow_dispatch is an exception to the rule. Way 3: create the release with a GitHub App token or a personal access token, whose events do start workflows.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="378" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="30" y="38" font-size="16" font-weight="600" fill="#1f2328">Way 1: one workflow, two jobs</text>
+  <rect x="30" y="50" width="180" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="120" y="84" text-anchor="middle" font-size="15" fill="#1f2328">Job 1: build + release</text>
+  <line x1="214" y1="78" x2="260" y2="78" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="237" y="68" text-anchor="middle" font-size="12" font-family="ui-monospace, Consolas, monospace" fill="#57606a">needs</text>
+  <rect x="264" y="50" width="180" height="56" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="354" y="84" text-anchor="middle" font-size="15" fill="#1f2328">Job 2: publish</text>
+  <text x="470" y="84" font-size="14" fill="#57606a">No event is needed at all.</text>
+
+  <text x="30" y="150" font-size="16" font-weight="600" fill="#1f2328">Way 2: A starts B directly</text>
+  <rect x="30" y="162" width="180" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="120" y="188" text-anchor="middle" font-size="15" fill="#1f2328">Workflow A</text>
+  <text x="120" y="207" text-anchor="middle" font-size="12" font-family="ui-monospace, Consolas, monospace" fill="#57606a">gh workflow run</text>
+  <line x1="214" y1="190" x2="260" y2="190" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="264" y="162" width="180" height="56" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="354" y="196" text-anchor="middle" font-size="15" fill="#1f2328">Workflow B</text>
+  <text x="470" y="190" font-size="14" fill="#57606a">workflow_dispatch is an exception,</text>
+  <text x="470" y="209" font-size="14" fill="#57606a">so it does start a run.</text>
+
+  <text x="30" y="262" font-size="16" font-weight="600" fill="#1f2328">Way 3: use another identity</text>
+  <rect x="30" y="274" width="180" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="120" y="297" text-anchor="middle" font-size="14" fill="#1f2328">A creates the release with</text>
+  <text x="120" y="316" text-anchor="middle" font-size="14" fill="#1f2328">a GitHub App token</text>
+  <line x1="214" y1="302" x2="260" y2="302" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="264" y="274" width="180" height="56" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="354" y="297" text-anchor="middle" font-size="15" fill="#1f2328">Workflow B runs</text>
+  <text x="354" y="316" text-anchor="middle" font-size="12" font-family="ui-monospace, Consolas, monospace" fill="#57606a">release: published</text>
+  <text x="470" y="296" font-size="14" fill="#57606a">An App token is better than a</text>
+  <text x="470" y="315" font-size="14" fill="#57606a">personal token: it belongs to no person.</text>
+
+  <text x="360" y="362" text-anchor="middle" font-size="14" fill="#57606a">Try way 1 or way 2 first. Use way 3 only when the trigger must be the release event.</text>
+</svg>
