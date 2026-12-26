@@ -43,6 +43,12 @@ The manual way:
 
 Plain HTML with almost no JavaScript, a sitemap (`/sitemap-index.xml`), an RSS feed (`/rss.xml`), canonical links, Open Graph tags and `BlogPosting` structured data that points to the author on https://shrikrishnan.me.
 
+## Telling search engines about new posts
+
+After each deploy, the `notify` job in `.github/workflows/deploy.yml` runs `node scripts/indexnow.mjs`. It finds the posts whose `pubDate` or `updatedDate` fell in the last 26 hours and sends them, plus the home page, to [IndexNow](https://www.indexnow.org/). Bing, Yandex and the other engines that support it pick them up from there. Google does not support IndexNow, so for Google use Search Console (sitemap, and Request indexing for a new URL).
+
+The key in the script is public by design. The same key is served as `/<key>.txt` from `public/`, which is how the engines check that the site is yours. Try the script without sending anything: `node scripts/indexnow.mjs --dry-run --now=2027-01-10T03:00:00Z`.
+
 ## Deployment
 
 In the repository settings, Pages must use **GitHub Actions** as its source. The custom domain comes from `public/CNAME`.
