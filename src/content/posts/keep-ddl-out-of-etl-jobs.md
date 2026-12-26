@@ -7,6 +7,8 @@ tags: ["etl", "postgresql", "architecture"]
 
 > **How I checked this:** An opinion, with one test: the permission test ran on PostgreSQL 16 in Docker.
 
+**Short answer:** Give an ETL job a database role without DDL rights. A missing column then fails with `column ... does not exist`, and `CREATE TABLE` fails with `permission denied for schema public`, instead of the job quietly changing the schema.
+
 Many data tools can create the target table for you. A Spark or Glue job reads a file, infers the columns and writes
 the table if it does not exist. It is convenient in a prototype. I think it is a mistake in a system that other people
 depend on, and this is my argument.

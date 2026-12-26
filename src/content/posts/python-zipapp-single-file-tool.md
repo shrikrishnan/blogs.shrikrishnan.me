@@ -7,6 +7,8 @@ tags: ["python", "packaging", "windows"]
 
 > **How I checked this:** Tested with Python 3.12.10 and one pure-Python package. Packages with compiled extensions were not tested.
 
+**Short answer:** `python -m zipapp app -o tool.pyz` packs a folder into one runnable file. Put pure-Python dependencies in the folder with `pip install --target`. Packages with compiled extensions do not work from inside it.
+
 I wanted to give a small Python tool to colleagues as a single file. A PyInstaller `.exe` is the usual answer, but a
 new executable can be blocked by the application control policy of a managed laptop, and a script plus a folder of
 packages is easy to break. Python has a built-in middle way: `zipapp`, which packs a folder into one `.pyz` file that

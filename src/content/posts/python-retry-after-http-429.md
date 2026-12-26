@@ -7,6 +7,8 @@ tags: ["python", "http", "api"]
 
 > **How I checked this:** Tested against a local server with Python 3.12.10. The batching figures are arithmetic, not measurements.
 
+**Short answer:** On `429 Too Many Requests`, wait for the number of seconds (or the date) in the `Retry-After` header, cap the wait, and give up after a few tries. A short helper does it with `urllib`.
+
 An API that you call in a loop will sooner or later answer `429 Too Many Requests`. Treating it as an error is wrong,
 and so is sleeping for a fixed time. The server has already told you how long to wait, in the `Retry-After` header.
 

@@ -7,6 +7,8 @@ tags: ["quarkus", "maven", "java"]
 
 > **How I checked this:** Tested with Maven and the Quarkus 4.0.2 BOM in a small project. I did not run `dependency:analyze`.
 
+**Short answer:** The `cron-utils` library came into the project through `quarkus-scheduler`. After the extension was removed, the compile failed with `package com.cronutils.model does not exist`. Declare `com.cronutils:cron-utils` directly if your code imports it.
+
 I removed `quarkus-scheduler` from a service because it no longer needed scheduled jobs. The build then failed in code
 that had nothing to do with scheduling: it used a cron expression class. The class came from `cron-utils`, a library
 that I never declared. It was there only because the scheduler extension pulled it in.

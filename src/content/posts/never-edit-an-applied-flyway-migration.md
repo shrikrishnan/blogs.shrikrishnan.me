@@ -1,11 +1,13 @@
 ---
-title: "Never edit an applied Flyway migration (what the error looks like)"
-description: "Flyway stores a checksum for every applied migration. I edited one on purpose and recorded the error, the out-of-order variant and the safe fixes."
+title: "Flyway checksum mismatch: never edit an applied migration"
+description: "Flyway reports 'Migration checksum mismatch' when an applied migration changes, and 'Detected resolved migration not applied' for older versions. Tested fixes."
 pubDate: 2026-12-28T08:00:00+05:30
 tags: ["flyway", "postgresql", "database"]
 ---
 
 > **How I checked this:** Tested on my laptop with Flyway OSS Edition 13.15.0 and PostgreSQL 16.16 in Docker. I did not run `repair`; what I say about it comes from the Flyway documentation.
+
+**Short answer:** The Flyway error `Migration checksum mismatch` means that a migration file changed after it was applied. Revert the file and add a new migration; `repair` only rewrites the stored checksum and does not run the SQL again. `Detected resolved migration not applied` means that a new file has an older version than one already applied: rename it to a newer version.
 
 "It is only a comment" and "I forgot a column" are two common reasons to edit a migration that already ran.
 Flyway notices both. I wanted the exact messages in front of me, so I ran them against a throwaway database.

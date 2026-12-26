@@ -1,11 +1,13 @@
 ---
-title: "Why Git shows the whole file as changed: line endings"
+title: "Why Git shows the whole file as changed: CRLF and line endings"
 description: "A file rewritten with CRLF shows 50 insertions and 50 deletions in git diff. How to prove that only line endings changed and fix it with .gitattributes."
 pubDate: 2027-01-11T08:00:00+05:30
 tags: ["git", "windows", "line-endings"]
 ---
 
 > **How I checked this:** Tested with Git 2.49.0 for Windows in a throwaway repository. The `*.bat` rule is the usual recommendation and was not tested.
+
+**Short answer:** `git diff` shows every line as changed when only the line endings changed. Confirm it with `git diff --ignore-cr-at-eol` and `git ls-files --eol`, then add `* text=auto eol=lf` to `.gitattributes` and run `git add --renormalize .`.
 
 A script rewrote a file, I changed nothing in it, and `git diff` reported every line as modified. The content was the same.
 The line endings were different, and Git compares bytes.

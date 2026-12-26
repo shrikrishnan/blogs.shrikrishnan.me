@@ -7,6 +7,8 @@ tags: ["security", "python", "http"]
 
 > **How I checked this:** Partly tested. The Host check ran against a local server. I did not build a DNS rebinding attack.
 
+**Short answer:** A server that is bound to `127.0.0.1` can still be reached by a web page through DNS rebinding. Compare the `Host` header with a short list of exact values and answer `403` to everything else.
+
 When I write a small local tool with a web interface, I bind it to `127.0.0.1` and consider it private. Nothing outside
 the machine can connect. That is true for the network, and it misses the other client on the machine that I use all day:
 the browser.

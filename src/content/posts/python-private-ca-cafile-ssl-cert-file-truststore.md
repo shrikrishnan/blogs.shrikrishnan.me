@@ -7,6 +7,8 @@ tags: ["python", "tls", "networking"]
 
 > **How I checked this:** Tested with Python 3.12.10, a local HTTPS server and a throwaway CA. I did not test `requests`.
 
+**Short answer:** For `CERTIFICATE_VERIFY_FAILED` with a private CA, pass `cafile=` to `ssl.create_default_context` or set `SSL_CERT_FILE`. `REQUESTS_CA_BUNDLE` does not affect `urllib`, and `truststore` only helps when the operating system already trusts the CA.
+
 The [Node post](/posts/node-self-signed-cert-in-chain-private-ca/) covered a private certificate authority from Node's
 side. The same problem hits Python tools on a network that inspects TLS: the browser works, and a Python script says
 `CERTIFICATE_VERIFY_FAILED`. The usual advice is a list of environment variables, and some of them are for one library

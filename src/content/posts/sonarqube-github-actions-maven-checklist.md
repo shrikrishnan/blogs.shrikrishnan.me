@@ -7,6 +7,8 @@ tags: ["sonarqube", "github-actions", "maven"]
 
 > **How I checked this:** Partly tested. The two errors are from real runs of the Maven scanner plugin 5.9.0.7382. The checklist comes from the SonarSource documentation, and I did not run a full scan against a real server.
 
+**Short answer:** A SonarQube scan in GitHub Actions needs `SONAR_TOKEN`, `SONAR_HOST_URL`, `fetch-depth: 0` and a coverage report. In my runs, `Failed to query server version` meant that the server could not be reached, and `You must define the following mandatory properties: sonar.organization` appeared when no host was configured.
+
 Adding a SonarQube scan to a pipeline is a small change with a long list of things that can go wrong, and the errors do
 not always say which one. This is the checklist that I use, and two failures that I reproduced.
 

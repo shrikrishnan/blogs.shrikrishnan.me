@@ -7,6 +7,8 @@ tags: ["aws", "eventbridge", "architecture"]
 
 > **How I checked this:** From the AWS documentation. Not reproduced against a live endpoint. Check the current quota page.
 
+**Short answer:** An EventBridge API destination waits 5 seconds for your endpoint. If the job takes longer, the delivery counts as failed and can be retried, so return `202` quickly and make the job safe to run twice.
+
 A scheduled EventBridge rule can call an HTTP endpoint through an API destination. It is a tidy way to run a nightly
 job in a service that you already have: no extra scheduler, no extra process. It has one limit that is easy to miss,
 and it decides how the endpoint must be written.

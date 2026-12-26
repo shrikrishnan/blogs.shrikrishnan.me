@@ -7,6 +7,8 @@ tags: ["github-actions", "ci-cd", "debugging"]
 
 > **How I checked this:** From the GitHub documentation, plus what I saw in one of my own pipelines. Not reproduced in a scratch repository.
 
+**Short answer:** Re-running a GitHub Actions run uses the same commit SHA and ref as the original run, so a workflow fix that you merged afterwards is not picked up. Start a new run with a push or with `workflow_dispatch`.
+
 After you fix a bug in a workflow file and merge the fix, "Re-run all jobs" on the failed run does not use the fix. It
 starts the old workflow again, and the run fails in the same way.
 

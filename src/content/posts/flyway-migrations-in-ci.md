@@ -7,6 +7,8 @@ tags: ["flyway", "postgresql", "ci-cd"]
 
 > **How I checked this:** Tested. The script ran against five cases in a throwaway Git repository. The pipeline snippet was not run.
 
+**Short answer:** Check three things in CI: no existing migration is changed, new file names match your pattern, and every new version is greater than the latest one on the main branch. A short Python script does it with `git` only.
+
 On a team with many branches, two people pick the next migration number on the same day. Flyway reports it when the
 second one runs, on a shared database, after the merge. That is the wrong place and the wrong time. The check below
 runs on the pull request instead.
