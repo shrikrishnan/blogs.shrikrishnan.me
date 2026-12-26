@@ -2,10 +2,25 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Post = CollectionEntry<"posts">;
 
-/** Published posts, newest first. Drafts are included only while developing. */
+/** The moment that decides what is published. PREVIEW_AS_OF (a date-time) lets a build act as if it ran later. */
+function publishClock(): Date {
+  const asOf = import.meta.env.PREVIEW_AS_OF;
+  if (!asOf) return new Date();
+  const date = new Date(asOf);
+  if (Number.isNaN(date.valueOf()))
+    throw new Error(`PREVIEW_AS_OF is not a valid date: ${asOf}`);
+  return date;
+}
+
+/**
+ * Published posts, newest first. In production, drafts and posts dated in the future are left out;
+ * the daily build in .github/workflows/deploy.yml releases a scheduled post once its date has passed.
+ * While developing, everything is included.
+ */
 export async function getPosts(): Promise<Post[]> {
+  const now = import.meta.env.PROD ? publishClock() : null;
   const posts = await getCollection("posts", ({ data }) =>
-    import.meta.env.PROD ? !data.draft : true,
+    now ? !data.draft && data.pubDate.valueOf() <= now.valueOf() : true,
   );
   return posts.sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),

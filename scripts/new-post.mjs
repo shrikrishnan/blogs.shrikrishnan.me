@@ -1,18 +1,19 @@
 // Creates a draft post with valid front matter.
-// Usage: npm run new-post -- "Post title" [tag1,tag2]
+// Usage: npm run new-post -- "Post title" [tag1,tag2] [YYYY-MM-DD]
+// The optional date schedules the post for 08:00 India time on that day.
 import { existsSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const [title, tagArg = ''] = process.argv.slice(2);
+const [title, tagArg = '', dateArg = ''] = process.argv.slice(2);
 
 const fail = (message) => {
   console.error(message);
   process.exit(1);
 };
 
-if (!title) fail('Usage: npm run new-post -- "Post title" [tag1,tag2]');
+if (!title) fail('Usage: npm run new-post -- "Post title" [tag1,tag2] [YYYY-MM-DD]');
 if (title.length > 70) fail(`The title is ${title.length} characters. The limit is 70.`);
 
 const slug = title
@@ -31,11 +32,13 @@ if (existsSync(file)) fail(`${file} already exists.`);
 
 // en-CA formats as YYYY-MM-DD; the blog is written in India Standard Time.
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+if (dateArg && !/^\d{4}-\d{2}-\d{2}$/.test(dateArg)) fail(`The date "${dateArg}" is not in the form YYYY-MM-DD.`);
+const pubDate = dateArg ? `${dateArg}T08:00:00+05:30` : today;
 
 const content = `---
 title: ${JSON.stringify(title)}
 description: "TODO: write a 50 to 170 character summary of what this post teaches and why it is useful."
-pubDate: ${today}
+pubDate: ${pubDate}
 tags: [${tags.map((tag) => JSON.stringify(tag)).join(', ')}]
 draft: true
 ---
