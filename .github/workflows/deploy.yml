@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Every day at 08:05 India time, so a post dated for that morning goes live without a merge.
+    - cron: "35 2 * * *"
   workflow_dispatch:
 
 permissions:

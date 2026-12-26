@@ -1,0 +1,83 @@
+---
+title: "Read-only database access for Copilot with DBHub MCP"
+description: "Setting up DBHub as an MCP server with a read-only TOML config, and what happened when I asked it to INSERT and DROP."
+pubDate: 2027-01-08T08:00:00+05:30
+tags: ["mcp", "copilot", "postgresql"]
+---
+
+An AI assistant that can look at your database schema and run a `SELECT` saves a lot of copy and paste. An assistant
+that can run a `DROP TABLE` is a different thing. DBHub is an MCP server for databases that has a read-only mode, and I
+wanted to see how that mode behaves, not just read that it exists.
+
+Setup: DBHub 2.7.1 started with `npx`, a PostgreSQL 16 container with a table `orders` that has one row, and a small
+Node script that speaks MCP over stdio.
+
+## The configuration
+
+DBHub reads a TOML file. One source, and one tool with `readonly = true`:
+
+```toml
+[[sources]]
+id = "lab"
+dsn = "postgres://postgres:lab@127.0.0.1:55433/postgres?sslmode=disable"
+
+[[tools]]
+name = "execute_sql"
+source = "lab"
+readonly = true
+max_rows = 100
+```
+
+It starts with `npx -y @bytebase/dbhub@latest --transport stdio --config dbhub.toml`. The `--config` option replaces the
+`--dsn` option, and the two cannot be mixed.
+
+## What I asked it
+
+After the MCP handshake, `tools/list` returned one tool, `execute_sql`, with one parameter, `sql`. I called it four
+times:
+
+| Statement                            | Result                |
+| ------------------------------------ | --------------------- |
+| `select id, note from orders`        | success, one row      |
+| `insert into orders values (2, 'b')` | `READONLY_VIOLATION`  |
+| `drop table orders`                  | `READONLY_VIOLATION`  |
+| `select count(*) from orders`        | success, `1` row left |
+
+The refusal says what is allowed:
+
+```text
+Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show
+```
+
+I then checked the table directly with `psql`, outside of DBHub. It still had its one row, so the check does what it
+says.
+
+## Use it from VS Code
+
+VS Code reads MCP servers from `.vscode/mcp.json`. The shape below follows the VS Code documentation, and I did not
+test this exact file in the editor. On Windows, if `npx` is not found, use `cmd` as the command with `/c` and `npx` as
+the first arguments.
+
+```json
+{
+  "servers": {
+    "dbhub": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@bytebase/dbhub@2.7.1", "--transport", "stdio", "--config", "${workspaceFolder}/dbhub.toml"]
+    }
+  }
+}
+```
+
+I pinned the version, because a tool that has access to your data should not change under you at the next start.
+
+## What read-only mode is not
+
+It is a guard in the tool, and it is not a permission in the database. The real protection is the database user that
+you put in the DSN: give it `SELECT` on the tables it needs and nothing else. In a separate test on PostgreSQL 16, a role
+without those rights failed on `CREATE TABLE` with `permission denied for schema public`, whatever the client did.
+
+Keep the connection string out of the file that you commit. DBHub's documentation describes `${VAR}` substitution in
+the TOML file for that, but I did not test it here. Point the server at a development or replica database, never at
+production, and remember that the rows it returns become part of the conversation with the model.
