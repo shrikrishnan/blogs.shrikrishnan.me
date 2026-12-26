@@ -6,8 +6,8 @@ tags: ["postgresql", "docker", "testing"]
 ---
 
 For my experiments I start a throwaway PostgreSQL in Docker and wait until it is ready. The obvious wait is
-`pg_isready`. It has a trap, and I only noticed because a script that created a table in an init file sometimes ran
-against a database that did not have the table yet.
+`pg_isready`. It has a trap: in the official image it can say "ready" before the init scripts have finished, so a script
+that needs the objects from them can run too early. I measured it.
 
 ## The experiment
 

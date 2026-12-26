@@ -5,8 +5,8 @@ pubDate: 2027-01-22T08:00:00+05:30
 tags: ["github-actions", "ci-cd", "debugging"]
 ---
 
-A release workflow failed, and I found the bug in the workflow file. I fixed it, merged the fix, and clicked "Re-run all
-jobs" on the failed run. It failed in exactly the same way. The button had started the old workflow again.
+After you fix a bug in a workflow file and merge the fix, "Re-run all jobs" on the failed run does not use the fix. It
+starts the old workflow again, and the run fails in the same way.
 
 This post is based on the GitHub documentation and on what I saw in one of my own pipelines. I did not build a scratch
 repository for it, so check it once in your own setup before you rely on it.

@@ -5,9 +5,8 @@ pubDate: 2027-01-13T08:00:00+05:30
 tags: ["python", "http", "api"]
 ---
 
-An API that I call in a loop started answering `429 Too Many Requests`. The first version of my client treated it as an
-error, and the second one slept for a fixed time. Both were wrong in the same way: the server had already told me how
-long to wait, in the `Retry-After` header.
+An API that you call in a loop will sooner or later answer `429 Too Many Requests`. Treating it as an error is wrong,
+and so is sleeping for a fixed time. The server has already told you how long to wait, in the `Retry-After` header.
 
 This is the small helper that I use now, and a test of it against a local server that says 429 twice.
 
