@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">What you expect: the second server is refused</title>
+    <desc id="d">Step 1: Server A starts and asks for port 8770. Windows answers OK, the port is
+        yours. Step 2: Server B starts and asks for the same port. Windows answers with error 10048,
+        the port is already in use, so Server B stops and you see the problem at once.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a" />
+        </marker>
+    </defs>
+    <rect x="1" y="1" width="718" height="328" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <rect x="30" y="45" width="210" height="80" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="135" y="77" text-anchor="middle" font-size="14" fill="#57606a">Step 1</text>
+    <text x="135" y="102" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Server
+        A starts</text>
+    <line x1="244" y1="85" x2="396" y2="85" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <text x="320" y="73" text-anchor="middle" font-size="14" fill="#1f2328">asks for port 8770</text>
+    <rect x="400" y="45" width="290" height="80" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="545" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">OK.
+        Port 8770 is yours.</text>
+
+    <rect x="30" y="150" width="210" height="80" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="135" y="182" text-anchor="middle" font-size="14" fill="#57606a">Step 2</text>
+    <text x="135" y="207" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Server
+        B starts</text>
+    <line x1="244" y1="190" x2="396" y2="190" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <text x="320" y="178" text-anchor="middle" font-size="14" fill="#1f2328">asks for port 8770</text>
+    <rect x="400" y="150" width="290" height="80" rx="10" fill="#ffebe9" stroke="#cf222e"
+        stroke-width="2" />
+    <text x="545" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Error
+        10048:</text>
+    <text x="545" y="208" text-anchor="middle" font-size="16" fill="#1f2328">the port is already in
+        use</text>
+
+    <text x="360" y="272" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Server
+        B stops, and you see the problem at once.</text>
+    <text x="360" y="298" text-anchor="middle" font-size="14" fill="#57606a">This is also the result
+        you get after the fix.</text>
+</svg>

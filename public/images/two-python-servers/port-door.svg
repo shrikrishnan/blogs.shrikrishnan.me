@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">A port is like a door number on your computer</title>
+    <desc id="d">A program that wants data sends a request for port 8770. Inside the computer, three
+        doors are drawn: port 8080, port 8770 and port 9000. Server A waits behind door 8770 and
+        answers. The other two doors have nobody behind them.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a" />
+        </marker>
+    </defs>
+    <rect x="1" y="1" width="718" height="338" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <rect x="30" y="127" width="170" height="90" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="115" y="160" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">A
+        program that</text>
+    <text x="115" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">wants
+        data</text>
+    <text x="115" y="205" text-anchor="middle" font-size="14" fill="#57606a">browser, curl, your app</text>
+
+    <line x1="204" y1="172" x2="350" y2="172" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <text x="279" y="146" text-anchor="middle" font-size="15" fill="#1f2328">Request for</text>
+    <text x="279" y="164" text-anchor="middle" font-size="15" fill="#1f2328">port 8770</text>
+
+    <rect x="340" y="25" width="350" height="290" rx="12" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="515" y="55" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Your
+        computer</text>
+    <text x="515" y="75" text-anchor="middle" font-size="14" fill="#57606a">address 127.0.0.1 (this
+        computer)</text>
+
+    <rect x="358" y="95" width="150" height="44" rx="6" fill="#ffffff" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="433" y="123" text-anchor="middle" font-size="16" fill="#1f2328">door: port 8080</text>
+    <rect x="525" y="95" width="150" height="44" rx="6" fill="#ffffff" stroke="#8c959f"
+        stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="600" y="123" text-anchor="middle" font-size="14" fill="#57606a">nobody here</text>
+
+    <rect x="358" y="150" width="150" height="44" rx="6" fill="#ddf4ff" stroke="#0969da"
+        stroke-width="3" />
+    <text x="433" y="178" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">door:
+        port 8770</text>
+    <rect x="525" y="150" width="150" height="44" rx="6" fill="#ddf4ff" stroke="#0969da"
+        stroke-width="2" />
+    <text x="600" y="170" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Server
+        A</text>
+    <text x="600" y="187" text-anchor="middle" font-size="13" fill="#57606a">waiting, ready to
+        answer</text>
+
+    <rect x="358" y="205" width="150" height="44" rx="6" fill="#ffffff" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="433" y="233" text-anchor="middle" font-size="16" fill="#1f2328">door: port 9000</text>
+    <rect x="525" y="205" width="150" height="44" rx="6" fill="#ffffff" stroke="#8c959f"
+        stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="600" y="233" text-anchor="middle" font-size="14" fill="#57606a">nobody here</text>
+
+    <text x="515" y="288" text-anchor="middle" font-size="15" fill="#1f2328">One door number, one
+        program answering.</text>
+</svg>
