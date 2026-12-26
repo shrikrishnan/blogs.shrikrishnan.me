@@ -5,6 +5,8 @@ pubDate: 2027-01-08T08:00:00+05:30
 tags: ["mcp", "copilot", "postgresql"]
 ---
 
+> **How I checked this:** Tested with DBHub 2.7.1 over stdio against PostgreSQL 16 in Docker. The VS Code configuration follows the documentation and was not tested in the editor.
+
 An AI assistant that can look at your database schema and run a `SELECT` saves a lot of copy and paste. An assistant
 that can run a `DROP TABLE` is a different thing. DBHub is an MCP server for databases that has a read-only mode, and I
 wanted to see how that mode behaves, not just read that it exists.
@@ -19,7 +21,7 @@ DBHub reads a TOML file. One source, and one tool with `readonly = true`:
 ```toml
 [[sources]]
 id = "lab"
-dsn = "postgres://postgres:lab@127.0.0.1:55433/postgres?sslmode=disable"
+dsn = "postgres://postgres:<password>@127.0.0.1:55433/postgres?sslmode=disable"
 
 [[tools]]
 name = "execute_sql"
@@ -27,6 +29,8 @@ source = "lab"
 readonly = true
 max_rows = 100
 ```
+
+`<password>` stands for the password of my throwaway test container, which I have masked here.
 
 It starts with `npx -y @bytebase/dbhub@latest --transport stdio --config dbhub.toml`. The `--config` option replaces the
 `--dsn` option, and the two cannot be mixed.

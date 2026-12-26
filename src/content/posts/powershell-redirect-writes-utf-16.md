@@ -5,6 +5,8 @@ pubDate: 2026-12-30T08:00:00+05:30
 tags: ["powershell", "windows", "encoding"]
 ---
 
+> **How I checked this:** Tested on my Windows laptop with Windows PowerShell 5.1 and PowerShell 7.7.1.
+
 A file that I wrote with `>` in a PowerShell script turned out not to be UTF-8, and the tools that read it as UTF-8
 failed. This is the byte-level check I should have done first.
 
@@ -13,8 +15,8 @@ side by side on my machine, so I ran the same script in both.
 
 ## Results
 
-The first four rows wrote `café` plus the line break that the cmdlet adds. The fifth wrote the four characters and
-nothing else.
+Rows 1, 2, 3 and 5 are cmdlets, and they add a line break after `café`. Row 4 writes the four characters and nothing
+else, which is why it is the smallest.
 
 | How the file was written                                    | Shell | First bytes                          | Size     |
 | ----------------------------------------------------------- | ----- | ------------------------------------ | -------- |

@@ -5,8 +5,10 @@ pubDate: 2027-01-04T08:00:00+05:30
 tags: ["quarkus", "testing", "keycloak"]
 ---
 
-A Quarkus service had slow tests on my laptop, and the tests failed in CI where Docker was not available. There was no
-Keycloak anywhere in the test code. The reason is a feature that is on by default.
+> **How I checked this:** From the Quarkus documentation. Not reproduced, so check the property names against your Quarkus version.
+
+A Quarkus test run can start a Keycloak container that nobody asked for. There may be no Keycloak anywhere in the test
+code and the tests are slow, or fail where Docker is not available. The reason is a feature that is on by default.
 
 This post comes from the Quarkus documentation for Dev Services for Keycloak. I did not reproduce it in a scratch
 project, so check the property names against your Quarkus version.

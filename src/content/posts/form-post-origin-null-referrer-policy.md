@@ -5,6 +5,8 @@ pubDate: 2027-01-01T08:00:00+05:30
 tags: ["http", "security", "browsers"]
 ---
 
+> **How I checked this:** Tested in Chromium 159 only, with a small local server. Other browsers were not tested.
+
 A page of mine showed a consent button. The server rejected the click with `403 Forbidden Origin`, although the form
 posted to the same host it came from. The cause was a security header that I had added on purpose.
 

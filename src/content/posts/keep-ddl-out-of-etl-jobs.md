@@ -5,6 +5,8 @@ pubDate: 2027-01-09T08:00:00+05:30
 tags: ["etl", "postgresql", "architecture"]
 ---
 
+> **How I checked this:** An opinion, with one test: the permission test ran on PostgreSQL 16 in Docker.
+
 Many data tools can create the target table for you. A Spark or Glue job reads a file, infers the columns and writes
 the table if it does not exist. It is convenient in a prototype. I think it is a mistake in a system that other people
 depend on, and this is my argument.
@@ -36,7 +38,7 @@ grant usage on schema public to etl;
 grant select, insert, update on orders to etl;
 ```
 
-What the `etl` role got:
+What the `etl` role got. I ran each statement on its own and lined up the statement and the answer here:
 
 ```text
 insert into orders values (1, 'a');                   INSERT 0 1
