@@ -14,16 +14,17 @@ server certificate signed by it, an HTTPS server, and Node 22.22.2 as the client
 
 ## The error and what it means
 
-With the server sending its certificate and the CA certificate, and Node not knowing the CA:
+With the server sending its certificate and the CA certificate, and Node not knowing the CA, the error was (code first,
+then the message):
 
 ```text
-Error: self-signed certificate in chain   (code: SELF_SIGNED_CERT_IN_CHAIN)
+SELF_SIGNED_CERT_IN_CHAIN: self-signed certificate in certificate chain
 ```
 
 When the server sent only its own certificate, the code was different:
 
 ```text
-Error: unable to verify the first certificate   (code: UNABLE_TO_VERIFY_LEAF_SIGNATURE)
+UNABLE_TO_VERIFY_LEAF_SIGNATURE: unable to verify the first certificate
 ```
 
 Both mean "I cannot build a path from this certificate to a CA that I trust".

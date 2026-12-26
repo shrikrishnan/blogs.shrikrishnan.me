@@ -36,7 +36,7 @@ grant usage on schema public to etl;
 grant select, insert, update on orders to etl;
 ```
 
-What the `etl` role got:
+What the `etl` role got. I ran each statement on its own and lined up the statement and the answer here:
 
 ```text
 insert into orders values (1, 'a');                   INSERT 0 1

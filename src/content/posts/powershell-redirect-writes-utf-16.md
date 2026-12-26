@@ -13,8 +13,8 @@ side by side on my machine, so I ran the same script in both.
 
 ## Results
 
-The first four rows wrote `café` plus the line break that the cmdlet adds. The fifth wrote the four characters and
-nothing else.
+Rows 1, 2, 3 and 5 are cmdlets, and they add a line break after `café`. Row 4 writes the four characters and nothing
+else, which is why it is the smallest.
 
 | How the file was written                                    | Shell | First bytes                          | Size     |
 | ----------------------------------------------------------- | ----- | ------------------------------------ | -------- |

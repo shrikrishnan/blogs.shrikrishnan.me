@@ -19,7 +19,7 @@ DBHub reads a TOML file. One source, and one tool with `readonly = true`:
 ```toml
 [[sources]]
 id = "lab"
-dsn = "postgres://postgres:lab@127.0.0.1:55433/postgres?sslmode=disable"
+dsn = "postgres://postgres:<password>@127.0.0.1:55433/postgres?sslmode=disable"
 
 [[tools]]
 name = "execute_sql"
@@ -27,6 +27,8 @@ source = "lab"
 readonly = true
 max_rows = 100
 ```
+
+`<password>` stands for the password of my throwaway test container, which I have masked here.
 
 It starts with `npx -y @bytebase/dbhub@latest --transport stdio --config dbhub.toml`. The `--config` option replaces the
 `--dsn` option, and the two cannot be mixed.

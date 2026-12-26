@@ -5,7 +5,7 @@ pubDate: 2026-12-28T08:00:00+05:30
 tags: ["flyway", "postgresql", "database"]
 ---
 
-"It is only a comment" and "I forgot a column" are the two most common reasons people edit a migration that already ran.
+"It is only a comment" and "I forgot a column" are two common reasons to edit a migration that already ran.
 Flyway notices both. I wanted the exact messages in front of me, so I ran them against a throwaway database.
 
 Setup: Flyway OSS Edition 13.15.0 in Docker, PostgreSQL 16.16 in a second container, and two files:
