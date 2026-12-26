@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">The path of the deepest file is the worktree folder plus the path inside the repository</title>
+  <desc id="d">The worktree folder is 177 characters long and the longest file path inside the repository is 129 characters. Together they are 307 characters, which is over the limit of 260, so Git reports Filename too long.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="173.33333333333334" height="86" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="116.66666666666667" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Worktree folder</text>
+  <text x="116.66666666666667" y="83" text-anchor="middle" font-size="13" fill="#57606a">177 characters</text>
+  <line x1="207.33333333333334" y1="67" x2="269.33333333333337" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="238.33333333333334" y="59" text-anchor="middle" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#57606a">+</text>
+  <rect x="273.33333333333337" y="24" width="173.33333333333334" height="86" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="360.00000000000006" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">File in the repo</text>
+  <text x="360.00000000000006" y="83" text-anchor="middle" font-size="13" fill="#57606a">129 characters</text>
+  <line x1="450.66666666666674" y1="67" x2="512.6666666666667" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="481.66666666666674" y="59" text-anchor="middle" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#57606a">=</text>
+  <rect x="516.6666666666667" y="24" width="173.33333333333334" height="86" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="603.3333333333334" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">307 characters</text>
+  <text x="603.3333333333334" y="72" text-anchor="middle" font-size="13" fill="#57606a">over 260:</text>
+  <text x="603.3333333333334" y="94" text-anchor="middle" font-size="13" fill="#57606a">Filename too long</text>
+</svg>

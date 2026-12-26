@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 158" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Three patterns and what each one gets wrong</title>
+  <desc id="d">The pattern (?i)error matches everything, including errors=0. The pattern (?i)\berror\b matches whole words in any case, but still matches a message about an error handler. The pattern \bERROR\b matches capital letters only and misses the line that starts with Error colon.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="156" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="210.66666666666666" height="108" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="135.33333333333331" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Any case</text>
+  <text x="135.33333333333331" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">(?i)error</text>
+  <text x="135.33333333333331" y="94" text-anchor="middle" font-size="13" fill="#57606a">matches everything,</text>
+  <text x="135.33333333333331" y="116" text-anchor="middle" font-size="13" fill="#57606a">even errors=0</text>
+  <rect x="254.66666666666666" y="24" width="210.66666666666666" height="108" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="360" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Whole word</text>
+  <text x="360" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">(?i)\berror\b</text>
+  <text x="360" y="94" text-anchor="middle" font-size="13" fill="#57606a">still matches "no</text>
+  <text x="360" y="116" text-anchor="middle" font-size="13" fill="#57606a">error handler"</text>
+  <rect x="479.3333333333333" y="24" width="210.66666666666666" height="108" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="584.6666666666666" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Capitals only</text>
+  <text x="584.6666666666666" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">\bERROR\b</text>
+  <text x="584.6666666666666" y="94" text-anchor="middle" font-size="13" fill="#57606a">misses a line that</text>
+  <text x="584.6666666666666" y="116" text-anchor="middle" font-size="13" fill="#57606a">starts with "Error:"</text>
+</svg>

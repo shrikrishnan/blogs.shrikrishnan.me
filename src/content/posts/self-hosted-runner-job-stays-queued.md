@@ -5,7 +5,7 @@ pubDate: 2027-01-07T08:00:00+05:30
 tags: ["github-actions", "ci-cd"]
 ---
 
-> **How I checked this:** From the GitHub documentation. I did not set up a runner for this post.
+> **How I checked this:** From the GitHub documentation. I did not set up a runner for this post. The diagrams are simplified pictures of what the documentation describes.
 
 **Short answer:** A job stays queued on a self-hosted runner when no online runner has all the labels in `runs-on`, or when the runner is not available to the repository. Compare the labels one by one, then check that a matching runner is online, in the right runner group and not busy.
 
@@ -14,6 +14,18 @@ is waiting for a runner that matches. Most of the time the cause is one of four 
 
 This post is based on the GitHub documentation for self-hosted runners and `runs-on`. I did not set up a runner for it,
 so check each point against your own setup.
+
+## Words to know first
+
+- **Runner:** the machine that runs the jobs of your workflow.
+- **Self-hosted runner:** a runner that you set up yourself, instead of using the machines of GitHub.
+- **Label:** a tag on a runner, such as `linux` or `gpu`.
+- **runs-on:** the line in a job that lists the labels a runner must have.
+- **Queued:** the job is waiting for a runner that matches and is free.
+
+![The job asks for self-hosted, linux and gpu. Runner A has self-hosted, linux and x64 but not gpu, so it does not match and the job keeps waiting. Runner B has self-hosted, linux and gpu, so it matches and the job starts.](/images/self-hosted-runner-job-stays-queued/labels-must-all-match.svg)
+
+*Picture 1: all labels must match, one missing label is enough to keep the job queued.*
 
 ## How the match works
 
@@ -45,6 +57,10 @@ The labels are matched as written. A typo in one label means that no runner matc
    repository that is not in its group.
 4. **Is the runner busy?** A runner runs one job at a time. If all matching runners are active, the job waits for its
    turn. This is normal, but it looks the same as a mismatch.
+
+![First, is a runner online. Second, does one runner have every label. Third, may this repository use the runner, which depends on the runner group. Fourth, is the runner busy, because it runs one job at a time.](/images/self-hosted-runner-job-stays-queued/four-checks.svg)
+
+*Picture 2: go through the checks in this order.*
 
 ## Two things to know before you set one up
 

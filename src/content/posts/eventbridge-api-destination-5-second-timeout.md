@@ -5,7 +5,7 @@ pubDate: 2027-01-06T08:00:00+05:30
 tags: ["aws", "eventbridge", "architecture"]
 ---
 
-> **How I checked this:** From the AWS documentation. Not reproduced against a live endpoint. Check the current quota page.
+> **How I checked this:** From the AWS documentation. Not reproduced against a live endpoint. Check the current quota page. The diagrams are simplified pictures of what the documentation describes.
 
 **Short answer:** An EventBridge API destination waits 5 seconds for your endpoint. If the job takes longer, the delivery counts as failed and can be retried, so return `202` quickly and make the job safe to run twice.
 
@@ -15,6 +15,18 @@ and it decides how the endpoint must be written.
 
 This post is based on the AWS documentation for API destinations and EventBridge quotas. I did not run a rule against a
 live endpoint for it. Check the current quota page, because limits can change.
+
+## Words to know first
+
+- **EventBridge:** an AWS service that sends events on a schedule or when something happens.
+- **API destination:** a target that makes EventBridge call an HTTP endpoint of yours.
+- **Timeout:** the longest time that a caller waits for an answer. For an API destination, the AWS documentation lists 5 seconds.
+- **Retry:** sending the same event again after a failure.
+- **Idempotent:** safe to run twice. The second run changes nothing.
+
+![Left: EventBridge calls the endpoint, the job runs for 12 seconds, EventBridge gives up after 5 seconds, the delivery counts as failed and may be retried, so the job can run twice. Right: the endpoint answers 202 at once and the job runs in the background, and a repeated event is ignored.](/images/eventbridge-api-destination-5-second-timeout/inside-or-outside-the-request.svg)
+
+*Picture 1: the timeout belongs to the caller, the endpoint cannot see it.*
 
 ## The limit
 
@@ -53,6 +65,10 @@ and the same idea works in any database with a unique constraint.
 
 **Alert on the job, not on the delivery.** A delivery success only means that the request was accepted. An alarm for
 "no finished row today" tells you what you actually care about.
+
+![The event arrives with an id. The endpoint tries INSERT with ON CONFLICT DO NOTHING on that id. If a row was inserted, the event is new and the work is done. If not, it is a duplicate, so the endpoint answers 200 and stops.](/images/eventbridge-api-destination-5-second-timeout/ignore-duplicates.svg)
+
+*Picture 2: one unique key turns a duplicate into a no-op.*
 
 ## When the 5 seconds are enough
 

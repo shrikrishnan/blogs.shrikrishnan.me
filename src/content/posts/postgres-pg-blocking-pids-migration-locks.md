@@ -5,13 +5,24 @@ pubDate: 2026-12-31T08:00:00+05:30
 tags: ["postgresql", "database", "migrations"]
 ---
 
-> **How I checked this:** Tested on my laptop with PostgreSQL 16.16 in Docker. `SET LOCAL lock_timeout` follows the PostgreSQL documentation; I ran plain `SET` in `psql` and did not run it through a migration tool.
+> **How I checked this:** Tested on my laptop with PostgreSQL 16.16 in Docker. `SET LOCAL lock_timeout` follows the PostgreSQL documentation; I ran plain `SET` in `psql` and did not run it through a migration tool. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** Query `pg_stat_activity` with `pg_blocking_pids(pid)` to see which session blocks your `ALTER TABLE`. Set `lock_timeout` so that the migration fails with `canceling statement due to lock timeout` instead of making every other query queue behind it.
 
 A migration that adds one column looks harmless, and most of the time it is. The bad day is when the table has a
 long-running transaction open. The `ALTER TABLE` waits for it, and then every query that arrives after the `ALTER`
 waits too. I reproduced the whole chain on a local PostgreSQL 16.16 so I can recognise it quickly next time.
+
+## Words to know first
+
+- **Lock:** a mark that the database puts on a table while a statement uses it, so that two statements do not damage each other.
+- **Transaction:** a group of statements that succeed or fail together. A lock lasts until its transaction ends.
+- **Session and pid:** each connection to the database is a session with a process id (pid) that you can look up.
+- **Migration:** a script that changes the structure of a table, for example `ALTER TABLE ... ADD COLUMN`.
+
+![Session 99 reads the table and holds a lock for a long time. Session 106 runs ALTER TABLE and waits for session 99. Session 113 runs an ordinary SELECT and waits for the ALTER, even though it only wants to read.](/images/postgres-pg-blocking-pids-migration-locks/lock-queue.svg)
+
+*Picture 1: the queue that I measured, from the back to the front.*
 
 ## The experiment
 
@@ -77,6 +88,10 @@ migration tool.
 
 When I let the original blocker finish, the queued `ALTER` ran, `blocked_sessions` went to 0, and `\d orders` showed the
 new column `extra`.
+
+![The migration asks for the lock. With lock_timeout set to 2 seconds it waits at most 2 seconds and then fails with the error canceling statement due to lock timeout. Nothing else was blocked for long, and you can try again later.](/images/postgres-pg-blocking-pids-migration-locks/lock-timeout.svg)
+
+*Picture 2: a failure that you can retry is better than a stuck table.*
 
 ## Checklist
 

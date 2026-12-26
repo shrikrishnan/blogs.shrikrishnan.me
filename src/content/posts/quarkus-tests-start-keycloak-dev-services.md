@@ -5,7 +5,7 @@ pubDate: 2027-01-04T08:00:00+05:30
 tags: ["quarkus", "testing", "keycloak"]
 ---
 
-> **How I checked this:** From the Quarkus documentation. Not reproduced, so check the property names against your Quarkus version.
+> **How I checked this:** From the Quarkus documentation. Not reproduced, so check the property names against your Quarkus version. The diagrams are simplified pictures of what the documentation describes.
 
 **Short answer:** With `quarkus-oidc` on the classpath and no `quarkus.oidc.auth-server-url`, Quarkus Dev Services starts a Keycloak container in dev and test mode. Turn it off with `quarkus.keycloak.devservices.enabled=false`, or test with `@TestSecurity`.
 
@@ -14,6 +14,18 @@ code and the tests are slow, or fail where Docker is not available. The reason i
 
 This post comes from the Quarkus documentation for Dev Services for Keycloak. I did not reproduce it in a scratch
 project, so check the property names against your Quarkus version.
+
+## Words to know first
+
+- **Quarkus:** a Java framework for building services.
+- **OIDC (OpenID Connect):** the standard way for an application to let users sign in through an identity server.
+- **Keycloak:** a popular identity server that applications use for sign-in.
+- **Dev Services:** a Quarkus feature that starts the servers your application needs, such as a database or Keycloak, in a container, by itself, in dev mode and in tests.
+- **Container:** a ready-to-run package of a program. Docker or Podman runs it. Without one of them, it cannot start.
+
+![You run the tests. Quarkus sees the quarkus-oidc extension and no auth-server-url. Dev Services then start a Keycloak container, which needs Docker and makes the tests slower.](/images/quarkus-tests-start-keycloak-dev-services/why-keycloak-starts.svg)
+
+*Picture 1: a feature that is on by default.*
 
 ## What happens
 
@@ -60,6 +72,10 @@ class OrderResourceTest {
 The test then checks the role rules of your endpoint and does not depend on any external system. I prefer this one for
 unit-level tests. Keep a small number of integration tests against a real identity provider, and run them where
 containers are available.
+
+![Switch the Dev Service off for the test profile, or switch OIDC off for the test profile, or fake the signed-in user with TestSecurity so that no identity server is needed.](/images/quarkus-tests-start-keycloak-dev-services/three-fixes.svg)
+
+*Picture 2: three fixes from the Quarkus documentation.*
 
 ## When I suspect this
 

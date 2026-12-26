@@ -5,7 +5,7 @@ pubDate: 2027-01-13T08:00:00+05:30
 tags: ["python", "http", "api"]
 ---
 
-> **How I checked this:** Tested against a local server with Python 3.12.10. The batching figures are arithmetic, not measurements.
+> **How I checked this:** Tested against a local server with Python 3.12.10. The batching figures are arithmetic, not measurements. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** On `429 Too Many Requests`, wait for the number of seconds (or the date) in the `Retry-After` header, cap the wait, and give up after a few tries. A short helper does it with `urllib`.
 
@@ -13,6 +13,17 @@ An API that you call in a loop will sooner or later answer `429 Too Many Request
 and so is sleeping for a fixed time. The server has already told you how long to wait, in the `Retry-After` header.
 
 This is the small helper that I use now, and a test of it against a local server that says 429 twice.
+
+## Words to know first
+
+- **HTTP status code:** the number that a server answers with. 200 means OK.
+- **429:** "Too Many Requests". The server asks you to slow down.
+- **Retry-After:** a header that says how long to wait: a number of seconds, or a date.
+- **Back off:** wait longer after each failure, for example 1, 2, 4 and 8 seconds.
+
+![The client sends a request. The server answers 429 with Retry-After 1. The client waits one second and tries again. The second try gets 200 OK.](/images/python-retry-after-http-429/wait-and-retry.svg)
+
+*Picture 1: the server tells you how long to wait.*
 
 ## The helper
 
@@ -69,6 +80,10 @@ date form: 'Sat, 26 Dec 2026 11:21:32 GMT' -> 2.1 s
 no header, attempts 0..4 -> [1.0, 2.0, 4.0, 8.0, 16.0]
 huge value capped: 30.0 s
 ```
+
+![If the header is a number, wait that many seconds. If it is a date, wait until that time. If there is no header, back off 1, 2, 4 and 8 seconds. The wait is never longer than 30 seconds.](/images/python-retry-after-http-429/what-the-helper-does.svg)
+
+*Picture 2: three cases, one cap.*
 
 ## Besides retrying
 

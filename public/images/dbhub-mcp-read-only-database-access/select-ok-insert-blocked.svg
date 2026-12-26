@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">What happened to a select, an insert and a drop</title>
+  <desc id="d">The select statement was allowed and returned one row. The insert and the drop were refused with the error READONLY_VIOLATION, and the table was unchanged when I checked it directly.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="252" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="185" y="38" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">select</text>
+  <rect x="30" y="52" width="310" height="64" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="185" y="78" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Statement</text>
+  <text x="185" y="100" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">select id, note from orders</text>
+  <line x1="185" y1="119" x2="185" y2="139" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="30" y="142" width="310" height="64" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="185" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Allowed</text>
+  <text x="185" y="190" text-anchor="middle" font-size="13" fill="#57606a">one row returned</text>
+  <text x="535" y="38" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">insert and drop</text>
+  <rect x="380" y="52" width="310" height="86" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="535" y="78" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Statements</text>
+  <text x="535" y="100" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">insert into orders ...</text>
+  <text x="535" y="122" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">drop table orders</text>
+  <line x1="535" y1="141" x2="535" y2="161" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="380" y="164" width="310" height="64" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="535" y="190" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">READONLY_VIOLATION</text>
+  <text x="535" y="212" text-anchor="middle" font-size="13" fill="#57606a">the table is unchanged</text>
+  <line x1="360" y1="24" x2="360" y2="228" stroke="#d0d7de" stroke-width="1.5"/>
+</svg>

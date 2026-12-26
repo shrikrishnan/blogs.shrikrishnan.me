@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 166" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Four ways to write the file in Windows PowerShell 5.1</title>
+  <desc id="d">The redirect operator and Out-File write UTF-16 with a BOM, 14 bytes. Out-File with -Encoding utf8 writes UTF-8 with a BOM, 10 bytes. Set-Content without an encoding writes ANSI, 6 bytes. WriteAllText with UTF8Encoding false writes UTF-8 without a BOM, 5 bytes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="164" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="30" y="38" font-size="16" font-weight="600" fill="#1f2328">In Windows PowerShell 5.1 the way you write decides the bytes:</text>
+  <rect x="30" y="54" width="156" height="86" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="108" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">&gt; or Out-File</text>
+  <text x="108" y="102" text-anchor="middle" font-size="13" fill="#57606a">UTF-16 + BOM</text>
+  <text x="108" y="124" text-anchor="middle" font-size="13" fill="#57606a">14 bytes</text>
+  <rect x="198" y="54" width="156" height="86" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="276" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">-Encoding utf8</text>
+  <text x="276" y="102" text-anchor="middle" font-size="13" fill="#57606a">UTF-8 + BOM</text>
+  <text x="276" y="124" text-anchor="middle" font-size="13" fill="#57606a">10 bytes</text>
+  <rect x="366" y="54" width="156" height="86" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="444" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Set-Content</text>
+  <text x="444" y="102" text-anchor="middle" font-size="13" fill="#57606a">ANSI, 1 byte for é</text>
+  <text x="444" y="124" text-anchor="middle" font-size="13" fill="#57606a">6 bytes</text>
+  <rect x="534" y="54" width="156" height="86" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="612" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">WriteAllText</text>
+  <text x="612" y="102" text-anchor="middle" font-size="13" fill="#57606a">UTF-8, no BOM</text>
+  <text x="612" y="124" text-anchor="middle" font-size="13" fill="#57606a">5 bytes</text>
+</svg>

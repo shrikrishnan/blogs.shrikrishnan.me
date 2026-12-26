@@ -5,13 +5,24 @@ pubDate: 2027-01-16T08:00:00+05:30
 tags: ["security", "python", "http"]
 ---
 
-> **How I checked this:** Partly tested. The Host check ran against a local server. I did not build a DNS rebinding attack.
+> **How I checked this:** Partly tested. The Host check ran against a local server. I did not build a DNS rebinding attack. The diagrams are simplified pictures of what I tested and read.
 
 **Short answer:** A server that is bound to `127.0.0.1` can still be reached by a web page through DNS rebinding. Compare the `Host` header with a short list of exact values and answer `403` to everything else.
 
 When I write a small local tool with a web interface, I bind it to `127.0.0.1` and consider it private. Nothing outside
 the machine can connect. That is true for the network, and it misses the other client on the machine that I use all day:
 the browser.
+
+## Words to know first
+
+- **localhost and 127.0.0.1:** the address that means "this computer".
+- **Host header:** the name that the browser says it is visiting. It is sent with every request.
+- **DNS:** the system that turns a name such as `example.com` into an address.
+- **DNS rebinding:** a trick in which the name of a website first points to the attacker and then to `127.0.0.1`, so that a web page can talk to your local tool. I did not build this attack.
+
+![A page from attacker.example is open in your browser. The name is changed to point to 127.0.0.1, so the browser sends a request to your local tool with the header Host attacker.example. The Host check does not find that name in its list and answers 403 Forbidden.](/images/localhost-server-host-header-check/rebinding-and-host-check.svg)
+
+*Picture 1: the attack is described from general documentation, only the Host check was tested.*
 
 ## The gap
 
@@ -48,6 +59,10 @@ Host: localhost:65232              -> 200 OK
 Host: attacker.example:65232       -> 403 Forbidden Host
 Host: attacker.example             -> 403 Forbidden Host
 ```
+
+![The values 127.0.0.1 with the port and localhost with the port were answered with 200 OK. The values attacker.example with the port and attacker.example without a port were answered with 403 Forbidden.](/images/localhost-server-host-header-check/four-host-values.svg)
+
+*Picture 2: only exact values from the list get through.*
 
 ## Do it for every entry point
 

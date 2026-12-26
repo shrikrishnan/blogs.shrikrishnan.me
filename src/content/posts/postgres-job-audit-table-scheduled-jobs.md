@@ -5,13 +5,24 @@ pubDate: 2027-01-20T08:00:00+05:30
 tags: ["postgresql", "observability", "scheduled-jobs"]
 ---
 
-> **How I checked this:** Tested on PostgreSQL 16 in Docker, with sample data.
+> **How I checked this:** Tested on PostgreSQL 16 in Docker, with sample data. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** Record each run of a scheduled job in a table with a status, timestamps and a JSONB `result_summary`. Then `distinct on (job)` gives the latest run, and a `not exists` query finds the jobs without a finished run.
 
 "Did the nightly job run, and did it do anything?" is a question that I used to answer by searching logs. Logs rotate,
 they are noisy, and a job that never started leaves nothing to search for. A small table in the database that the job
 already uses answers the question with a query, and it also keeps the answer for months.
+
+## Words to know first
+
+- **Scheduled job:** a program that runs by itself at set times, for example every night.
+- **Audit table:** a table in which each run writes down what it did, so that you can ask questions later.
+- **JSONB:** a column type for structured data. Here it holds a small set of counts.
+- **Status:** `started`, `finished` or `failed`. A run that never ended stays `started`, so it is visible.
+
+![When the job starts it inserts a row with the status started. Then it does its work. When it ends it updates the row to finished or failed and adds the result summary and the finish time.](/images/postgres-job-audit-table-scheduled-jobs/life-of-a-run.svg)
+
+*Picture 1: one row per run, written twice.*
 
 ## The table
 
@@ -96,6 +107,10 @@ from job_audit where status = 'finished' group by job;
 --------------+----------+------
  nightly-sync |      118 |    2
 ```
+
+![The latest run of each job comes from distinct on job. Jobs without a finished run in 24 hours come from a not exists query. Runs that started and never ended come from a status filter. Totals come from summing the numbers in the JSON summary.](/images/postgres-job-audit-table-scheduled-jobs/four-questions.svg)
+
+*Picture 2: four queries answer the questions that logs cannot.*
 
 ## Why it is worth the table
 
