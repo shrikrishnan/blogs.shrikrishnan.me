@@ -5,8 +5,6 @@ pubDate: 2026-12-30T08:00:00+05:30
 tags: ["powershell", "windows", "encoding"]
 ---
 
-> **How I checked this:** Tested on my Windows laptop with Windows PowerShell 5.1 and PowerShell 7.7.1.
-
 A file that I wrote with `>` in a PowerShell script turned out not to be UTF-8, and the tools that read it as UTF-8
 failed. This is the byte-level check I should have done first.
 

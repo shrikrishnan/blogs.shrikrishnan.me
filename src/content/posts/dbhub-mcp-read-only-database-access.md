@@ -5,8 +5,6 @@ pubDate: 2027-01-08T08:00:00+05:30
 tags: ["mcp", "copilot", "postgresql"]
 ---
 
-> **How I checked this:** Tested with DBHub 2.7.1 over stdio against PostgreSQL 16 in Docker. The VS Code configuration follows the documentation and was not tested in the editor.
-
 An AI assistant that can look at your database schema and run a `SELECT` saves a lot of copy and paste. An assistant
 that can run a `DROP TABLE` is a different thing. DBHub is an MCP server for databases that has a read-only mode, and I
 wanted to see how that mode behaves, not just read that it exists.

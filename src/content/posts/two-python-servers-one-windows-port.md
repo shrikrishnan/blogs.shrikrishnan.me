@@ -5,8 +5,6 @@ pubDate: 2026-12-27T08:00:00+05:30
 tags: ["python", "windows", "networking"]
 ---
 
-> **How I checked this:** Tested on my Windows laptop with Python 3.12.10. `SO_EXCLUSIVEADDRUSE` was not tested.
-
 I restarted a small local Python tool, and the old version kept answering. No error, no "address already in use". The
 new process had started and printed its banner. It simply never received a request.
 

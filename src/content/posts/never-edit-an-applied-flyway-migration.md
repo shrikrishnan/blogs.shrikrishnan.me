@@ -5,8 +5,6 @@ pubDate: 2026-12-28T08:00:00+05:30
 tags: ["flyway", "postgresql", "database"]
 ---
 
-> **How I checked this:** Tested on my laptop with Flyway OSS Edition 13.15.0 and PostgreSQL 16.16 in Docker. I did not run `repair`; what I say about it comes from the Flyway documentation.
-
 "It is only a comment" and "I forgot a column" are the two most common reasons people edit a migration that already ran.
 Flyway notices both. I wanted the exact messages in front of me, so I ran them against a throwaway database.
 
