@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">A new migration with an older version number</title>
+    <desc id="d">The database has already applied version 1 and then version 3. Another branch adds
+        a file with version 2, which is lower than 3. Flyway stops with Detected resolved migration
+        not applied to database: 2. There are two ways out. Rename the file to version 4, which runs
+        after 3 and gives the same order everywhere. Or allow out of order, which runs 2 after 3
+        here while other databases run 2 before 3.</desc>
+    <rect x="1" y="1" width="718" height="398" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <text x="30" y="42" font-size="15" font-weight="600" fill="#1f2328">Already applied in this
+        database, in this order:</text>
+    <rect x="30" y="56" width="90" height="46" rx="8" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="75" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">V1</text>
+    <text x="140" y="86" text-anchor="middle" font-size="22" fill="#57606a">→</text>
+    <rect x="160" y="56" width="90" height="46" rx="8" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="205" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">V3</text>
+
+    <text x="30" y="138" font-size="15" font-weight="600" fill="#1f2328">A new file arrives from
+        another branch:</text>
+    <rect x="30" y="152" width="90" height="46" rx="8" fill="#fff8c5" stroke="#bf8700"
+        stroke-width="2" stroke-dasharray="6 5" />
+    <text x="75" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">V2</text>
+    <text x="140" y="182" font-size="15" fill="#57606a">2 is lower than 3, but 3 has already run.</text>
+
+    <rect x="30" y="216" width="660" height="52" rx="10" fill="#ffebe9" stroke="#cf222e"
+        stroke-width="2" />
+    <text x="360" y="248" text-anchor="middle" font-size="15"
+        font-family="ui-monospace, Consolas, monospace" fill="#cf222e">Detected resolved migration
+        not applied to database: 2
+    </text>
+
+    <rect x="30" y="288" width="320" height="94" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="190" y="314" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Way 1
+        (my choice): rename it</text>
+    <text x="190" y="337" text-anchor="middle" font-size="14" fill="#1f2328">V2 becomes V4. It runs
+        after V3,</text>
+    <text x="190" y="357" text-anchor="middle" font-size="14" fill="#1f2328">in the same order
+        everywhere.</text>
+
+    <rect x="370" y="288" width="320" height="94" rx="10" fill="#fff8c5" stroke="#bf8700"
+        stroke-width="2" />
+    <text x="530" y="314" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Way
+        2: -outOfOrder=true</text>
+    <text x="530" y="337" text-anchor="middle" font-size="14" fill="#1f2328">V2 runs after V3 here,
+        but before V3</text>
+    <text x="530" y="357" text-anchor="middle" font-size="14" fill="#1f2328">on a database that is
+        built from zero.</text>
+</svg>

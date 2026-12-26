@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">Editing a migration that was already applied</title>
+    <desc id="d">The file V1 on disk was edited and now has the checksum 1187845413. Flyway's
+        notebook says version 1 was applied with the checksum 1823061704. The two numbers do not
+        match, so Flyway stops before running anything and reports Migration checksum mismatch for
+        migration version 1. The fix is to undo the edit and put the change into a new file, V4.</desc>
+    <rect x="1" y="1" width="718" height="338" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <rect x="30" y="30" width="290" height="110" rx="10" fill="#ffebe9" stroke="#cf222e"
+        stroke-width="2" />
+    <text x="175" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">The
+        file on disk, after your edit</text>
+    <text x="175" y="82" text-anchor="middle" font-size="13"
+        font-family="ui-monospace, Consolas, monospace" fill="#1f2328">V1__create_customers.sql
+    </text>
+    <text x="175" y="108" text-anchor="middle" font-size="14" fill="#57606a">fingerprint (checksum)</text>
+    <text x="175" y="128" text-anchor="middle" font-size="17" font-weight="600" fill="#cf222e">1187845413</text>
+
+    <text x="360" y="95" text-anchor="middle" font-size="40" font-weight="600" fill="#1f2328">≠</text>
+
+    <rect x="400" y="30" width="290" height="110" rx="10" fill="#fff8c5" stroke="#bf8700"
+        stroke-width="2" />
+    <text x="545" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Flyway's
+        notebook</text>
+    <text x="545" y="82" text-anchor="middle" font-size="14" fill="#1f2328">version 1 was applied
+        with</text>
+    <text x="545" y="108" text-anchor="middle" font-size="14" fill="#57606a">fingerprint (checksum)</text>
+    <text x="545" y="128" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">1823061704</text>
+
+    <rect x="30" y="172" width="660" height="72" rx="10" fill="#ffebe9" stroke="#cf222e"
+        stroke-width="2" />
+    <text x="360" y="202" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Flyway
+        stops before it runs anything:</text>
+    <text x="360" y="228" text-anchor="middle" font-size="15"
+        font-family="ui-monospace, Consolas, monospace" fill="#cf222e">Migration checksum mismatch
+        for migration version 1
+    </text>
+
+    <rect x="30" y="266" width="660" height="52" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="360" y="298" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Fix:
+        undo the edit, and put the change in a new file, V4__add_phone.sql</text>
+</svg>
