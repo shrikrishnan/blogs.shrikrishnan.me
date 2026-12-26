@@ -1,0 +1,69 @@
+---
+title: "Write a cache file so a crash cannot corrupt it"
+description: "Writing JSON in place leaves a corrupt file if the process dies mid-write. Writing a temp file and calling os.replace keeps the last good copy. Tested."
+pubDate: 2027-01-25T08:00:00+05:30
+tags: ["python", "reliability", "files"]
+---
+
+> **How I checked this:** Tested by killing the writer process on Windows. Power loss was not tested.
+
+A tool of mine keeps the result of its last successful run in a JSON file, so that the next run only fetches what
+changed. If that file is half written, the next run fails on startup, or worse, starts from nothing. A process can die
+in the middle of a write for many reasons: a crash, a kill, a closed laptop lid, a full disk.
+
+## The two ways
+
+The naive way opens the real file for writing. The moment that the file is opened, the old content is gone:
+
+```python
+with open(path, "w") as f:
+    json.dump(data, f)
+```
+
+The safer way writes a temporary file next to the real one and swaps it into place at the end:
+
+```python
+def save(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(data, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+```
+
+`os.fsync` asks the operating system to push the data to disk before the swap. `os.replace` renames the temporary file
+over the real one. A reader sees either the old file or the new file, and not a mixture.
+
+## The test
+
+I wrote the previous good copy (`{"rows": "previous good copy"}`) to two files. A child process then started to write a
+2,000-row JSON document by each method, wrote the first half, flushed it, and died with `os._exit(1)` (no cleanup, as in
+a crash). Then I tried to read each file:
+
+```text
+naive   -> corrupt: Expecting ',' delimiter: line 1 column 5451 (char 5450)
+atomic  -> readable: {'rows': 'previous good copy'}
+leftover files: ['atomic.json', 'atomic.json.tmp', 'naive.json']
+after a complete atomic save -> {'rows': 'new copy'}
+```
+
+The naive file was cut off, and its old content was lost. The atomic file still held the previous good copy. The
+price is the leftover `atomic.json.tmp`, which is half a write. A normal save overwrites it the next time. A complete
+atomic save, run afterwards, replaced the file with the new content as expected.
+
+## Details that matter
+
+- **Keep the temporary file in the same folder.** The swap is only a rename when both files are on the same volume.
+  A temporary file in another drive's temp folder turns it into a copy.
+- **Clean up or ignore the `.tmp` file at startup.** Do not read it. It is by definition not a finished file.
+- **Validate on read anyway.** Catch the error from a corrupt file, log it, and fall back to a full run. The file may
+  also have been damaged by something else.
+- **What I tested is a killed process.** A power cut at the wrong moment is a different case, and file systems differ
+  there. For data that you cannot rebuild, use a database, which is built for it. A cache can always be rebuilt, which
+  is why this pattern is enough.
+
+## Takeaway
+
+For a file that other runs depend on, never write into the real name. Write next to it, then swap. It is four extra
+lines.
