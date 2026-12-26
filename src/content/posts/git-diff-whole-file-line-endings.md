@@ -5,6 +5,8 @@ pubDate: 2027-01-11T08:00:00+05:30
 tags: ["git", "windows", "line-endings"]
 ---
 
+> **How I checked this:** Tested with Git 2.49.0 for Windows in a throwaway repository. The `*.bat` rule is the usual recommendation and was not tested.
+
 A script rewrote a file, I changed nothing in it, and `git diff` reported every line as modified. The content was the same.
 The line endings were different, and Git compares bytes.
 

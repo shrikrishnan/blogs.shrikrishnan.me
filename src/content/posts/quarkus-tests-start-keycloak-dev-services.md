@@ -5,6 +5,8 @@ pubDate: 2027-01-04T08:00:00+05:30
 tags: ["quarkus", "testing", "keycloak"]
 ---
 
+> **How I checked this:** From the Quarkus documentation. Not reproduced, so check the property names against your Quarkus version.
+
 A Quarkus service had slow tests on my laptop, and the tests failed in CI where Docker was not available. There was no
 Keycloak anywhere in the test code. The reason is a feature that is on by default.
 

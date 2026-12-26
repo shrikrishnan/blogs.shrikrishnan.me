@@ -5,6 +5,8 @@ pubDate: 2027-01-25T08:00:00+05:30
 tags: ["python", "reliability", "files"]
 ---
 
+> **How I checked this:** Tested by killing the writer process on Windows. Power loss was not tested.
+
 A tool of mine keeps the result of its last successful run in a JSON file, so that the next run only fetches what
 changed. If that file is half written, the next run fails on startup, or worse, starts from nothing. A process can die
 in the middle of a write for many reasons: a crash, a kill, a closed laptop lid, a full disk.

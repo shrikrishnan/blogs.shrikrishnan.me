@@ -5,6 +5,8 @@ pubDate: 2027-01-14T08:00:00+05:30
 tags: ["powershell", "windows", "security"]
 ---
 
+> **How I checked this:** Tested on my Windows laptop with PowerShell 7.7.1 and Windows PowerShell 5.1. Decrypting from another user or another computer was not tested; that part is from the documentation.
+
 A small tool of mine needs an API token. The easy place for it is a settings file, in plain text, which then ends up in
 a backup, a screenshot or a pull request. Windows has a built-in way to avoid that for desktop tools: DPAPI, the data
 protection API. PowerShell exposes it through `ConvertFrom-SecureString`.

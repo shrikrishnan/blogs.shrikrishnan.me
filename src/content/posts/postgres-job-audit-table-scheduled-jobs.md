@@ -5,6 +5,8 @@ pubDate: 2027-01-20T08:00:00+05:30
 tags: ["postgresql", "observability", "scheduled-jobs"]
 ---
 
+> **How I checked this:** Tested on PostgreSQL 16 in Docker, with sample data.
+
 "Did the nightly job run, and did it do anything?" is a question that I used to answer by searching logs. Logs rotate,
 they are noisy, and a job that never started leaves nothing to search for. A small table in the database that the job
 already uses answers the question with a query, and it also keeps the answer for months.

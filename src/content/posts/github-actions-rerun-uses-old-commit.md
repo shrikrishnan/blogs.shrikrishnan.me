@@ -5,6 +5,8 @@ pubDate: 2027-01-22T08:00:00+05:30
 tags: ["github-actions", "ci-cd", "debugging"]
 ---
 
+> **How I checked this:** From the GitHub documentation, plus what I saw in one of my own pipelines. Not reproduced in a scratch repository.
+
 After you fix a bug in a workflow file and merge the fix, "Re-run all jobs" on the failed run does not use the fix. It
 starts the old workflow again, and the run fails in the same way.
 

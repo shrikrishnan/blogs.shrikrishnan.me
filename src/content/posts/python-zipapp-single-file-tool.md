@@ -5,6 +5,8 @@ pubDate: 2027-01-15T08:00:00+05:30
 tags: ["python", "packaging", "windows"]
 ---
 
+> **How I checked this:** Tested with Python 3.12.10 and one pure-Python package. Packages with compiled extensions were not tested.
+
 I wanted to give a small Python tool to colleagues as a single file. A PyInstaller `.exe` is the usual answer, but a
 new executable can be blocked by the application control policy of a managed laptop, and a script plus a folder of
 packages is easy to break. Python has a built-in middle way: `zipapp`, which packs a folder into one `.pyz` file that

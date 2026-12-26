@@ -5,6 +5,8 @@ pubDate: 2027-01-06T08:00:00+05:30
 tags: ["aws", "eventbridge", "architecture"]
 ---
 
+> **How I checked this:** From the AWS documentation. Not reproduced against a live endpoint. Check the current quota page.
+
 A scheduled EventBridge rule can call an HTTP endpoint through an API destination. It is a tidy way to run a nightly
 job in a service that you already have: no extra scheduler, no extra process. It has one limit that is easy to miss,
 and it decides how the endpoint must be written.

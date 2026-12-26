@@ -5,6 +5,8 @@ pubDate: 2027-01-24T08:00:00+05:30
 tags: ["postgresql", "docker", "testing"]
 ---
 
+> **How I checked this:** Tested twice with the `postgres:16-alpine` image. The explanation of why it happens is my reading of the image entrypoint, not a test.
+
 For my experiments I start a throwaway PostgreSQL in Docker and wait until it is ready. The obvious wait is
 `pg_isready`. It has a trap: in the official image it can say "ready" before the init scripts have finished, so a script
 that needs the objects from them can run too early. I measured it.

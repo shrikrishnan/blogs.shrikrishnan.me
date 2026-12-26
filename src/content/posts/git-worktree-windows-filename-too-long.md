@@ -5,6 +5,8 @@ pubDate: 2027-01-12T08:00:00+05:30
 tags: ["git", "windows"]
 ---
 
+> **How I checked this:** Tested with Git 2.49.0 for Windows. I could not reproduce a failure when deleting the folder.
+
 `git worktree add` is the quick way to check out a second branch without disturbing the first. In a deep folder on
 Windows, it failed halfway through the checkout. The error is old and well known, but I wanted to see exactly what
 Git does, what it leaves behind, and what fixes it.

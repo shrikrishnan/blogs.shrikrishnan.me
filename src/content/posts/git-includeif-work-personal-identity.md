@@ -5,6 +5,8 @@ pubDate: 2027-01-18T08:00:00+05:30
 tags: ["git", "windows", "configuration"]
 ---
 
+> **How I checked this:** Tested with Git 2.49.0 for Windows and five path patterns.
+
 If you commit to work and personal repositories from one machine, one of them will one day carry the wrong e-mail
 address. Git can choose the identity by the folder that the repository is in, with a conditional include in the global
 configuration. It works well, once the path pattern is right, and the ways that it goes wrong are silent: Git does not

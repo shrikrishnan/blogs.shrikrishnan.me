@@ -5,6 +5,8 @@ pubDate: 2027-01-17T08:00:00+05:30
 tags: ["postgresql", "idempotency", "architecture"]
 ---
 
+> **How I checked this:** Tested on PostgreSQL 16 in Docker.
+
 In the [post about EventBridge timeouts](/posts/eventbridge-api-destination-5-second-timeout/) I said that a job should
 record its event id in a table with a unique key, so that a duplicate delivery does nothing. I wrote the SQL from
 memory. This post is the check that it behaves as I claimed, including the case where the duplicate arrives while the

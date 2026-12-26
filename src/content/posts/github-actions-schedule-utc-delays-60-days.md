@@ -5,6 +5,8 @@ pubDate: 2027-01-19T08:00:00+05:30
 tags: ["github-actions", "ci-cd", "cron"]
 ---
 
+> **How I checked this:** From the GitHub documentation, quoted. Not reproduced.
+
 This blog publishes scheduled posts with a daily workflow, so I read the rules for the `schedule` trigger more carefully
 than I usually do. These are the points that decide whether a scheduled job does what you think, with the quotes from
 the GitHub documentation. I did not wait for any of these to happen. The post is based on the documentation.

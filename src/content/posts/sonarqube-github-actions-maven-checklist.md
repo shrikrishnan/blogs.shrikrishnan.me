@@ -5,6 +5,8 @@ pubDate: 2027-01-05T08:00:00+05:30
 tags: ["sonarqube", "github-actions", "maven"]
 ---
 
+> **How I checked this:** Partly tested. The two errors are from real runs of the Maven scanner plugin 5.9.0.7382. The checklist comes from the SonarSource documentation, and I did not run a full scan against a real server.
+
 Adding a SonarQube scan to a pipeline is a small change with a long list of things that can go wrong, and the errors do
 not always say which one. This is the checklist that I use, and two failures that I reproduced.
 

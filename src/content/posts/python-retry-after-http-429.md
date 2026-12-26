@@ -5,6 +5,8 @@ pubDate: 2027-01-13T08:00:00+05:30
 tags: ["python", "http", "api"]
 ---
 
+> **How I checked this:** Tested against a local server with Python 3.12.10. The batching figures are arithmetic, not measurements.
+
 An API that you call in a loop will sooner or later answer `429 Too Many Requests`. Treating it as an error is wrong,
 and so is sleeping for a fixed time. The server has already told you how long to wait, in the `Retry-After` header.
 

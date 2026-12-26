@@ -5,6 +5,8 @@ pubDate: 2027-01-21T08:00:00+05:30
 tags: ["logging", "monitoring", "regex"]
 ---
 
+> **How I checked this:** Tested with the Python `re` module on six sample lines. Not run in Loki.
+
 An alert that I built on a log search fired at the same time every night. The line behind it was a job's success
 summary: `selected=0 inserted=0 skipped=0 errors=0`. The pattern was a case-insensitive `error`, and the summary
 contains the word.

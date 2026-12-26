@@ -5,6 +5,8 @@ pubDate: 2026-12-29T08:00:00+05:30
 tags: ["github-actions", "ci-cd"]
 ---
 
+> **How I checked this:** From the GitHub documentation. Not reproduced, so test the snippets in a scratch repository first.
+
 A pattern that looks obvious: workflow A builds an artifact and creates a GitHub release. Workflow B has
 `on: release: types: [published]` and uploads or deploys the artifact. In practice, B never starts when A creates the
 release. I lost time on this, and the cause is one sentence in the GitHub documentation.
