@@ -5,7 +5,7 @@ pubDate: 2026-12-30T08:00:00+05:30
 tags: ["powershell", "windows", "encoding"]
 ---
 
-> **How I checked this:** Tested on my Windows laptop with Windows PowerShell 5.1 and PowerShell 7.7.1.
+> **How I checked this:** Tested on my Windows laptop with Windows PowerShell 5.1 and PowerShell 7.7.1. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** In Windows PowerShell 5.1, `>` and `Out-File` write UTF-16 LE with a BOM, and `-Encoding utf8` writes UTF-8 with a BOM. For UTF-8 without a BOM, use PowerShell 7 or call `[System.IO.File]::WriteAllText` with `UTF8Encoding($false)`.
 
@@ -14,6 +14,17 @@ failed. This is the byte-level check I should have done first.
 
 I wrote the text `café` in five ways and looked at the bytes. Windows PowerShell 5.1 and PowerShell 7.7.1 are installed
 side by side on my machine, so I ran the same script in both.
+
+## Words to know first
+
+- **Encoding:** the rule that turns letters into bytes. The same text gives different bytes in different encodings.
+- **Byte:** the unit that a file is made of. Tools show a byte as two hex digits, like `FF` or `63`.
+- **UTF-8 and UTF-16:** two common encodings. UTF-8 uses one byte for plain English letters, UTF-16 uses two bytes for every letter.
+- **BOM (byte order mark):** a few bytes at the start of a file that announce its encoding. UTF-16 files start with `FF FE`, and some UTF-8 files start with `EF BB BF`.
+
+![In Windows PowerShell 5.1 the redirect operator writes UTF-16 with a byte order mark and the file is 14 bytes. In PowerShell 7 the same command writes plain UTF-8 and the file is 7 bytes.](/images/powershell-redirect-writes-utf-16/same-command-two-files.svg)
+
+*Picture 1: the same command, two different files.*
 
 ## Results
 
@@ -30,6 +41,10 @@ else, which is why it is the smallest.
 
 Two surprises in the table. First, `-Encoding utf8` in 5.1 is not plain UTF-8, it adds a BOM. Second, the default of
 `Set-Content` is the system ANSI code page, so `é` becomes a single byte that is invalid as UTF-8.
+
+![The redirect operator and Out-File write UTF-16 with a BOM, 14 bytes. Out-File with -Encoding utf8 writes UTF-8 with a BOM, 10 bytes. Set-Content without an encoding writes ANSI, 6 bytes. WriteAllText with UTF8Encoding false writes UTF-8 without a BOM, 5 bytes.](/images/powershell-redirect-writes-utf-16/four-ways-in-5-1.svg)
+
+*Picture 2: in Windows PowerShell 5.1 the way you write decides the bytes.*
 
 ## Why it hurts
 

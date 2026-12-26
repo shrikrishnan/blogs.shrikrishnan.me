@@ -5,13 +5,24 @@ pubDate: 2027-01-25T08:00:00+05:30
 tags: ["python", "reliability", "files"]
 ---
 
-> **How I checked this:** Tested by killing the writer process on Windows. Power loss was not tested.
+> **How I checked this:** Tested by killing the writer process on Windows. Power loss was not tested. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** Write to a temporary file in the same folder, call `fsync`, then `os.replace` it over the real file. A crash then leaves the last good copy and not a half-written JSON file.
 
 A tool of mine keeps the result of its last successful run in a JSON file, so that the next run only fetches what
 changed. If that file is half written, the next run fails on startup, or worse, starts from nothing. A process can die
 in the middle of a write for many reasons: a crash, a kill, a closed laptop lid, a full disk.
+
+## Words to know first
+
+- **Cache file:** a saved result that lets the next run start faster.
+- **Crash:** the process stops at once, without cleaning up. A kill or a power cut does the same.
+- **Temporary file:** a file that you write first and then swap into place.
+- **Atomic:** the change happens all at once. A reader sees the old file or the new file, never half of it.
+
+![Left: opening the real file for writing throws the old content away at once, so a crash halfway leaves a corrupt half file. Right: writing a temporary file leaves the old file untouched, so a crash halfway leaves the old file still good.](/images/python-atomic-write-cache-file/in-place-or-swap.svg)
+
+*Picture 1: only the swap protects the last good copy.*
 
 ## The two ways
 
@@ -53,6 +64,10 @@ after a complete atomic save -> {'rows': 'new copy'}
 The naive file was cut off, and its old content was lost. The atomic file still held the previous good copy. The
 price is the leftover `atomic.json.tmp`, which is half a write. A normal save overwrites it the next time. A complete
 atomic save, run afterwards, replaced the file with the new content as expected.
+
+![Write the temporary file, flush and fsync so the data reaches the disk, then os.replace swaps the name in one step. The new file is in place.](/images/python-atomic-write-cache-file/safe-save-steps.svg)
+
+*Picture 2: four steps, the last one is the swap.*
 
 ## Details that matter
 

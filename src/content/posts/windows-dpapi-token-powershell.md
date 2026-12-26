@@ -5,13 +5,24 @@ pubDate: 2027-01-14T08:00:00+05:30
 tags: ["powershell", "windows", "security"]
 ---
 
-> **How I checked this:** Tested on my Windows laptop with PowerShell 7.7.1 and Windows PowerShell 5.1. Decrypting from another user or another computer was not tested; that part is from the documentation.
+> **How I checked this:** Tested on my Windows laptop with PowerShell 7.7.1 and Windows PowerShell 5.1. Decrypting from another user or another computer was not tested; that part is from the documentation. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** `ConvertFrom-SecureString` without a key encrypts with Windows DPAPI, so only the same user on the same computer can decrypt the result. It keeps a token out of plain text, but not from code that runs as you.
 
 A small tool of mine needs an API token. The easy place for it is a settings file, in plain text, which then ends up in
 a backup, a screenshot or a pull request. Windows has a built-in way to avoid that for desktop tools: DPAPI, the data
 protection API. PowerShell exposes it through `ConvertFrom-SecureString`.
+
+## Words to know first
+
+- **Token:** a password-like string that lets a program use an API.
+- **Encryption:** scrambling data so that only someone with the key can read it.
+- **DPAPI:** the Data Protection API of Windows. It encrypts data with a key that comes from your Windows login, so you never handle the key.
+- **SecureString:** a PowerShell type for secrets. `ConvertFrom-SecureString` turns it into encrypted text that you can save.
+
+![The token starts as plain text. ConvertFrom-SecureString encrypts it with a key from your Windows login. The result is a hex text file that is unreadable. The same user on the same computer can turn it back into the token.](/images/windows-dpapi-token-powershell/token-to-file-and-back.svg)
+
+*Picture 1: the key comes from your Windows login, not from a file.*
 
 ## How it works
 
@@ -56,6 +67,10 @@ repository. The copy is useless without your Windows login.
 It does not help against anything that runs as you. A script or a piece of malware in your session can call the same
 function and read the token. It is also not a replacement for a secrets manager on a server, and it ties the token to a
 machine, so a tool that has to run on several computers needs something else.
+
+![It protects against the file being copied away, for example in a backup, a synced folder or a screenshot, because the copy is useless without your login. It does not protect against code that runs as you, such as a script or malware in your session, which can decrypt the token too.](/images/windows-dpapi-token-powershell/what-it-protects.svg)
+
+*Picture 2: it does not stop a hostile program that runs in your own session.*
 
 ## Practical rules
 

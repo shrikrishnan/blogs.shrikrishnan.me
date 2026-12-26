@@ -5,7 +5,7 @@ pubDate: 2027-01-05T08:00:00+05:30
 tags: ["sonarqube", "github-actions", "maven"]
 ---
 
-> **How I checked this:** Partly tested. The two errors are from real runs of the Maven scanner plugin 5.9.0.7382. The checklist comes from the SonarSource documentation, and I did not run a full scan against a real server.
+> **How I checked this:** Partly tested. The two errors are from real runs of the Maven scanner plugin 5.9.0.7382. The checklist comes from the SonarSource documentation, and I did not run a full scan against a real server. The diagrams are simplified pictures of what I tested and read.
 
 **Short answer:** A SonarQube scan in GitHub Actions needs `SONAR_TOKEN`, `SONAR_HOST_URL`, `fetch-depth: 0` and a coverage report. In my runs, `Failed to query server version` meant that the server could not be reached, and `You must define the following mandatory properties: sonar.organization` appeared when no host was configured.
 
@@ -14,6 +14,17 @@ not always say which one. This is the checklist that I use, and two failures tha
 
 I ran the Maven scanner plugin (`sonar-maven-plugin` 5.9.0.7382) on a tiny project. I did not run a full scan against a
 real server in this post, so the checklist comes from the SonarSource documentation and from my own pipelines.
+
+## Words to know first
+
+- **SonarQube:** a server that checks code quality and security and keeps the history of the results.
+- **Scanner:** the tool that reads your code and sends the result to the server. For Maven projects it is a Maven plugin.
+- **Token:** a password-like string that lets the scanner log in. Keep it in a secret, never in the code.
+- **Code coverage:** the share of your code that your tests run. JaCoCo measures it and writes a report that Sonar reads.
+
+![Check out the code with full history, build and test so that JaCoCo writes the coverage report, run the Sonar Maven scanner, and send the result to the SonarQube server, which needs the token and the URL.](/images/sonarqube-github-actions-maven-checklist/scan-pipeline.svg)
+
+*Picture 1: the order matters, the scan comes after the tests.*
 
 ## The checklist
 
@@ -73,6 +84,10 @@ The scanner asked for an organization, which a self-hosted server does not have.
 the documentation, is that without a host the scanner falls back to the SonarQube Cloud default, and that service
 needs an organization. In a pipeline, this message may mean that `SONAR_HOST_URL` is empty. A variable that is set at
 the wrong level, for example in an environment that the job does not use, can produce exactly this.
+
+![Error 1: the scanner calls a URL where nothing listens and reports Failed to query server version, then says the bootstrapping has failed. Error 2: no host is set and the scanner asks for the mandatory property sonar.organization.](/images/sonarqube-github-actions-maven-checklist/two-errors.svg)
+
+*Picture 2: the first error line tells you more than the Maven summary.*
 
 ## Takeaways
 

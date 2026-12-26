@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Four rules of the schedule trigger</title>
+  <desc id="d">The time zone is UTC. The run can start late when GitHub is busy. It runs on the default branch only, so a change must be merged to take effect. In a public repository it is switched off after 60 days without repository activity.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="159" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="109.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Runs in UTC</text>
+  <text x="109.5" y="72" text-anchor="middle" font-size="13" fill="#57606a">not in your</text>
+  <text x="109.5" y="94" text-anchor="middle" font-size="13" fill="#57606a">time zone</text>
+  <rect x="197" y="24" width="159" height="86" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="276.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Can be late</text>
+  <text x="276.5" y="72" text-anchor="middle" font-size="13" fill="#57606a">when GitHub is</text>
+  <text x="276.5" y="94" text-anchor="middle" font-size="13" fill="#57606a">busy</text>
+  <rect x="364" y="24" width="159" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="443.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Default branch</text>
+  <text x="443.5" y="72" text-anchor="middle" font-size="13" fill="#57606a">merge it to</text>
+  <text x="443.5" y="94" text-anchor="middle" font-size="13" fill="#57606a">test it</text>
+  <rect x="531" y="24" width="159" height="86" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="610.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Switched off</text>
+  <text x="610.5" y="72" text-anchor="middle" font-size="13" fill="#57606a">after 60 quiet</text>
+  <text x="610.5" y="94" text-anchor="middle" font-size="13" fill="#57606a">days (public repo)</text>
+</svg>

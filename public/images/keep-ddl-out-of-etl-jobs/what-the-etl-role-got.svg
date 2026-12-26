@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">What the etl role could and could not do</title>
+  <desc id="d">Inserting a row into the existing table worked. Inserting into a column that does not exist failed with column does not exist. Creating a table failed with permission denied for schema public. Altering the table failed with must be owner of table orders.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="159" height="86" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="109.5" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Insert a row</text>
+  <text x="109.5" y="83" text-anchor="middle" font-size="13" fill="#57606a">INSERT 0 1</text>
+  <rect x="197" y="24" width="159" height="86" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="276.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Missing column</text>
+  <text x="276.5" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">column "extra"</text>
+  <text x="276.5" y="94" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">does not exist</text>
+  <rect x="364" y="24" width="159" height="86" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="443.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Create table</text>
+  <text x="443.5" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">permission denied</text>
+  <text x="443.5" y="94" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">for schema public</text>
+  <rect x="531" y="24" width="159" height="86" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="610.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Alter table</text>
+  <text x="610.5" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">must be owner</text>
+  <text x="610.5" y="94" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">of table orders</text>
+</svg>

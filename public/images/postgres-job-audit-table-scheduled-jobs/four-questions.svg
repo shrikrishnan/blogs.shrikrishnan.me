@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Four questions and the query that answers each</title>
+  <desc id="d">The latest run of each job comes from distinct on job. Jobs without a finished run in 24 hours come from a not exists query. Runs that started and never ended come from a status filter. Totals come from summing the numbers in the JSON summary.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="159" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="109.5" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Latest run?</text>
+  <text x="109.5" y="83" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">distinct on (job)</text>
+  <rect x="197" y="24" width="159" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="276.5" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">No run today?</text>
+  <text x="276.5" y="83" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">not exists (...)</text>
+  <rect x="364" y="24" width="159" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="443.5" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Never ended?</text>
+  <text x="443.5" y="83" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">status = 'started'</text>
+  <rect x="531" y="24" width="159" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="610.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Totals?</text>
+  <text x="610.5" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">sum(result_</text>
+  <text x="610.5" y="94" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">summary-&gt;&gt;...)</text>
+</svg>

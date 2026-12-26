@@ -5,7 +5,7 @@ pubDate: 2027-01-11T08:00:00+05:30
 tags: ["git", "windows", "line-endings"]
 ---
 
-> **How I checked this:** Tested with Git 2.49.0 for Windows in a throwaway repository. The `*.bat` rule is the usual recommendation and was not tested.
+> **How I checked this:** Tested with Git 2.49.0 for Windows in a throwaway repository. The `*.bat` rule is the usual recommendation and was not tested. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** `git diff` shows every line as changed when only the line endings changed. Confirm it with `git diff --ignore-cr-at-eol` and `git ls-files --eol`, then add `* text=auto eol=lf` to `.gitattributes` and run `git add --renormalize .`.
 
@@ -13,6 +13,17 @@ A script rewrote a file, I changed nothing in it, and `git diff` reported every 
 The line endings were different, and Git compares bytes.
 
 I reproduced it in a throwaway repository (Git 2.49.0 for Windows).
+
+## Words to know first
+
+- **Line ending:** the hidden character or characters at the end of each line. Linux uses LF, and Windows often uses CRLF.
+- **Diff:** the list of changes between two versions of a file.
+- **.gitattributes:** a file in the repository that tells Git how to treat files, for example which line endings to use.
+- **Renormalize:** ask Git to read all files again with the current rules.
+
+![The committed file has LF at the end of each line. A Windows tool rewrites the file with CRLF. The text is the same, but the bytes differ, so git diff reports 50 lines in and 50 lines out.](/images/git-diff-whole-file-line-endings/why-every-line-changed.svg)
+
+*Picture 1: Git compares bytes, and the line endings are bytes.*
 
 ## The setup
 
@@ -66,6 +77,10 @@ warning: in the working copy of 'notes.txt', CRLF will be replaced by LF the nex
 `git status` still listed `notes.txt` as modified at first, until I ran `git add --renormalize .`. After that, the
 status showed only the new `.gitattributes`. Once it was committed, `git ls-files --eol` showed
 `i/lf w/crlf attr/text=auto eol=lf`: the working copy still has CRLF, and Git treats the file as unchanged.
+
+![Add a .gitattributes file with the rule text equals auto and eol equals lf. Run git add with renormalize. After that git diff shows nothing for the line endings.](/images/git-diff-whole-file-line-endings/the-fix.svg)
+
+*Picture 2: one rule for everyone, then renormalize once.*
 
 ## Notes
 

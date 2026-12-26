@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 166" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">What the helper does with the Retry-After header</title>
+  <desc id="d">If the header is a number, wait that many seconds. If it is a date, wait until that time. If there is no header, back off 1, 2, 4 and 8 seconds. The wait is never longer than 30 seconds.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="164" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="30" y="38" font-size="16" font-weight="600" fill="#1f2328">What the helper does with Retry-After (never more than 30 s):</text>
+  <rect x="30" y="54" width="210.66666666666666" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="135.33333333333331" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">A number</text>
+  <text x="135.33333333333331" y="102" text-anchor="middle" font-size="13" fill="#57606a">wait that many</text>
+  <text x="135.33333333333331" y="124" text-anchor="middle" font-size="13" fill="#57606a">seconds</text>
+  <rect x="254.66666666666666" y="54" width="210.66666666666666" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="360" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">A date</text>
+  <text x="360" y="102" text-anchor="middle" font-size="13" fill="#57606a">wait until that</text>
+  <text x="360" y="124" text-anchor="middle" font-size="13" fill="#57606a">time</text>
+  <rect x="479.3333333333333" y="54" width="210.66666666666666" height="86" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="584.6666666666666" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">No header</text>
+  <text x="584.6666666666666" y="102" text-anchor="middle" font-size="13" fill="#57606a">back off 1, 2,</text>
+  <text x="584.6666666666666" y="124" text-anchor="middle" font-size="13" fill="#57606a">4, 8 seconds</text>
+</svg>

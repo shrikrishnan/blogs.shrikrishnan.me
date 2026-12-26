@@ -5,7 +5,7 @@ pubDate: 2027-01-23T08:00:00+05:30
 tags: ["python", "tls", "networking"]
 ---
 
-> **How I checked this:** Tested with Python 3.12.10, a local HTTPS server and a throwaway CA. I did not test `requests`.
+> **How I checked this:** Tested with Python 3.12.10, a local HTTPS server and a throwaway CA. I did not test `requests`. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** For `CERTIFICATE_VERIFY_FAILED` with a private CA, pass `cafile=` to `ssl.create_default_context` or set `SSL_CERT_FILE`. `REQUESTS_CA_BUNDLE` does not affect `urllib`, and `truststore` only helps when the operating system already trusts the CA.
 
@@ -13,6 +13,17 @@ The [Node post](/posts/node-self-signed-cert-in-chain-private-ca/) covered a pri
 side. The same problem hits Python tools on a network that inspects TLS: the browser works, and a Python script says
 `CERTIFICATE_VERIFY_FAILED`. The usual advice is a list of environment variables, and some of them are for one library
 only. I tested them against a local HTTPS server with a throwaway CA, using Python 3.12.10 and only `urllib`.
+
+## Words to know first
+
+- **Certificate and CA:** a server proves who it is with a certificate. A CA (certificate authority) signs it.
+- **Trust store:** the list of CAs that a program trusts.
+- **Environment variable:** a setting that you give to a program from outside, for example `SSL_CERT_FILE`.
+- **truststore:** a Python package that makes Python use the trust store of the operating system.
+
+![The local HTTPS server has a certificate that is signed by a throwaway CA. Python checks its trust list and does not find that CA, so the request fails with CERTIFICATE_VERIFY_FAILED and unable to get local issuer certificate.](/images/python-private-ca-cafile-ssl-cert-file-truststore/why-verify-fails.svg)
+
+*Picture 1: the CA is unknown to Python.*
 
 ## The failure
 
@@ -47,6 +58,10 @@ that explains row 3.
   have to copy files around. It does not trust a CA that the system does not trust. My lab CA was not in the Windows
   store (adding one asks for confirmation, and I did not want that in a test), so the failure is the correct result.
   I tested version 0.10.4.
+
+![The default urllib failed. Passing cafile to create_default_context worked. Setting SSL_CERT_FILE worked. Setting REQUESTS_CA_BUNDLE did not help plain urllib. The truststore package failed because my CA was not in the Windows store.](/images/python-private-ca-cafile-ssl-cert-file-truststore/five-ways-results.svg)
+
+*Picture 2: what I measured with Python 3.12.10.*
 
 ## What I would do
 

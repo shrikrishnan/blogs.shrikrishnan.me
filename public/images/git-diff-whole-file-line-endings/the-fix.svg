@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">The fix with .gitattributes</title>
+  <desc id="d">Add a .gitattributes file with the rule text equals auto and eol equals lf. Run git add with renormalize. After that git diff shows nothing for the line endings.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="190.66666666666666" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="125.33333333333333" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">.gitattributes</text>
+  <text x="125.33333333333333" y="83" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">* text=auto eol=lf</text>
+  <line x1="224.66666666666666" y1="67" x2="260.66666666666663" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="264.66666666666663" y="24" width="190.66666666666666" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="359.99999999999994" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Renormalize</text>
+  <text x="359.99999999999994" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">git add</text>
+  <text x="359.99999999999994" y="94" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">--renormalize .</text>
+  <line x1="459.33333333333326" y1="67" x2="495.33333333333326" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="499.3333333333333" y="24" width="190.66666666666666" height="86" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="594.6666666666666" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Clean</text>
+  <text x="594.6666666666666" y="72" text-anchor="middle" font-size="13" fill="#57606a">git diff shows</text>
+  <text x="594.6666666666666" y="94" text-anchor="middle" font-size="13" fill="#57606a">no change</text>
+</svg>

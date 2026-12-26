@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Two ways to fix the rejected form post</title>
+  <desc id="d">Fix 1: use Referrer-Policy same-origin on pages that post to their own site. Fix 2: also accept Sec-Fetch-Site same-origin in the check, as an extra signal and not as a login.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="315" height="86" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="187.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Fix 1: change the policy</text>
+  <text x="187.5" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">Referrer-Policy: same-origin</text>
+  <text x="187.5" y="94" text-anchor="middle" font-size="13" fill="#57606a">other sites still get no referrer</text>
+  <rect x="375" y="24" width="315" height="86" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="532.5" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Fix 2: widen the check</text>
+  <text x="532.5" y="72" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#1f2328">Sec-Fetch-Site: same-origin</text>
+  <text x="532.5" y="94" text-anchor="middle" font-size="13" fill="#57606a">an extra signal, not a login</text>
+</svg>

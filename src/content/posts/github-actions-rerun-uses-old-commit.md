@@ -5,7 +5,7 @@ pubDate: 2027-01-22T08:00:00+05:30
 tags: ["github-actions", "ci-cd", "debugging"]
 ---
 
-> **How I checked this:** From the GitHub documentation, plus what I saw in one of my own pipelines. Not reproduced in a scratch repository.
+> **How I checked this:** From the GitHub documentation, plus what I saw in one of my own pipelines. Not reproduced in a scratch repository. The diagrams are simplified pictures of what the documentation describes.
 
 **Short answer:** Re-running a GitHub Actions run uses the same commit SHA and ref as the original run, so a workflow fix that you merged afterwards is not picked up. Start a new run with a push or with `workflow_dispatch`.
 
@@ -14,6 +14,17 @@ starts the old workflow again, and the run fails in the same way.
 
 This post is based on the GitHub documentation and on what I saw in one of my own pipelines. I did not build a scratch
 repository for it, so check it once in your own setup before you rely on it.
+
+## Words to know first
+
+- **Run:** one execution of a workflow, started by an event.
+- **Commit SHA:** the long ID of one exact version of your code.
+- **Re-run:** starting the same run again. It uses the same commit as the first time.
+- **workflow_dispatch:** a trigger that starts a fresh run by hand, on the current code.
+
+![Run 1 fails on commit A. You fix the workflow in commit B and merge it. A re-run of run 1 still uses commit A, so it fails the same way. A new run on commit B has the fix.](/images/github-actions-rerun-uses-old-commit/rerun-timeline.svg)
+
+*Picture 1: a re-run is the same run with another attempt number.*
 
 ## What the documentation says
 
@@ -53,6 +64,10 @@ on:
 
 - Use the re-run button for what it is good at: a job that failed for a reason outside your code, such as a flaky
   download or an unavailable service. The same code should give a different result, and a re-run is the right test.
+
+![Re-run is good for a step that failed for a reason outside your code, such as a download or a service, because the same code should give a different result. A new run is right after you changed the workflow or the code.](/images/github-actions-rerun-uses-old-commit/rerun-or-new-run.svg)
+
+*Picture 2: ask whether the cause changed or the code.*
 
 ## A rule of thumb
 

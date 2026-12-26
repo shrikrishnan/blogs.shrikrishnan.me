@@ -5,7 +5,7 @@ pubDate: 2027-01-08T08:00:00+05:30
 tags: ["mcp", "copilot", "postgresql"]
 ---
 
-> **How I checked this:** Tested with DBHub 2.7.1 over stdio against PostgreSQL 16 in Docker. The VS Code configuration follows the documentation and was not tested in the editor.
+> **How I checked this:** Tested with DBHub 2.7.1 over stdio against PostgreSQL 16 in Docker. The VS Code configuration follows the documentation and was not tested in the editor. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** With `readonly = true` on the `execute_sql` tool, DBHub answered `INSERT` and `DROP` with `READONLY_VIOLATION`, and `SELECT` worked. It is a guard in the tool, so also give the database user only `SELECT` rights.
 
@@ -15,6 +15,17 @@ wanted to see how that mode behaves, not just read that it exists.
 
 Setup: DBHub 2.7.1 started with `npx`, a PostgreSQL 16 container with a table `orders` that has one row, and a small
 Node script that speaks MCP over stdio.
+
+## Words to know first
+
+- **MCP (Model Context Protocol):** a standard way for an AI assistant to use tools, for example "run this SQL".
+- **DBHub:** an MCP server for databases. It sits between the assistant and your database.
+- **Read-only:** a mode in which only reading is allowed. DBHub allowed select, with, values, table, explain and show.
+- **DSN:** the connection string of a database: user, password, host, port and name.
+
+![The AI assistant asks for data in plain words. The DBHub MCP server, with readonly set to true, checks every statement. Only then does a statement reach the database.](/images/dbhub-mcp-read-only-database-access/assistant-dbhub-database.svg)
+
+*Picture 1: DBHub checks every statement before the database sees it.*
 
 ## The configuration
 
@@ -57,6 +68,10 @@ Read-only mode is enabled. Only the following SQL operations are allowed: select
 
 I then checked the table directly with `psql`, outside of DBHub. It still had its one row, so the check does what it
 says.
+
+![The select statement was allowed and returned one row. The insert and the drop were refused with the error READONLY_VIOLATION, and the table was unchanged when I checked it directly.](/images/dbhub-mcp-read-only-database-access/select-ok-insert-blocked.svg)
+
+*Picture 2: what I measured.*
 
 ## Use it from VS Code
 

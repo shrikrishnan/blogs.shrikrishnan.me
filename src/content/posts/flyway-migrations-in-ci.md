@@ -5,7 +5,7 @@ pubDate: 2027-01-10T08:00:00+05:30
 tags: ["flyway", "postgresql", "ci-cd"]
 ---
 
-> **How I checked this:** Tested. The script ran against five cases in a throwaway Git repository. The pipeline snippet was not run.
+> **How I checked this:** Tested. The script ran against five cases in a throwaway Git repository. The pipeline snippet was not run. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** Check three things in CI: no existing migration is changed, new file names match your pattern, and every new version is greater than the latest one on the main branch. A short Python script does it with `git` only.
 
@@ -15,6 +15,17 @@ runs on the pull request instead.
 
 It follows from [Never edit an applied Flyway migration](/posts/never-edit-an-applied-flyway-migration/), which shows
 the two Flyway errors that it prevents: a checksum mismatch and a migration that is older than one already applied.
+
+## Words to know first
+
+- **CI (continuous integration):** automatic checks that run on every pull request.
+- **Pull request:** a proposal to merge your branch into the main branch.
+- **Base branch:** the branch that you merge into, usually `main`.
+- **Migration version:** the number in the file name. New files must have higher numbers than the ones that Flyway already applied.
+
+![A pull request is opened. CI runs a short Python script that checks four rules: no existing migration is changed, new names match the pattern, new versions are newer than the main branch, and no version is used twice. A failure blocks the merge.](/images/flyway-migrations-in-ci/ci-check.svg)
+
+*Picture 1: four rules, checked before the merge.*
 
 ## The rules
 
@@ -94,6 +105,10 @@ branch per case and ran the script with `main` as the base:
 | new `V20261102001__PROJ-4_add_status.sql`     | 1         | version 20261102001 is not newer than the latest on main (20261105001); rename it |
 | new `V20261111001__add_thing.sql`             | 1         | name must look like `V<yyyymmdd><nnn>__<TICKET>_<snake_case>.sql`                 |
 | two new files with version `20261112001`      | 1         | version 20261112001 is used twice in this pull request                            |
+
+![A new file with a newer version passed with exit code 0. Editing an existing migration, adding an older version, using a bad name and using the same version twice all failed with exit code 1.](/images/flyway-migrations-in-ci/five-test-cases.svg)
+
+*Picture 2: what the script said in my throwaway repository.*
 
 ## Running it in the pipeline
 

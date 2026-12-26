@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">How a token is saved with DPAPI and read back</title>
+  <desc id="d">The token starts as plain text. ConvertFrom-SecureString encrypts it with a key from your Windows login. The result is a hex text file that is unreadable. The same user on the same computer can turn it back into the token.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="134" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="30" y="24" width="142.5" height="86" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="101.25" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Token</text>
+  <text x="101.25" y="83" text-anchor="middle" font-size="13" fill="#57606a">plain text</text>
+  <line x1="176.5" y1="67" x2="198.5" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="202.5" y="24" width="142.5" height="86" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="273.75" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Encrypt</text>
+  <text x="273.75" y="72" text-anchor="middle" font-size="13" fill="#57606a">ConvertFrom-</text>
+  <text x="273.75" y="94" text-anchor="middle" font-size="13" fill="#57606a">SecureString</text>
+  <line x1="349" y1="67" x2="371" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="375" y="24" width="142.5" height="86" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2"/>
+  <text x="446.25" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">token.txt</text>
+  <text x="446.25" y="72" text-anchor="middle" font-size="13" fill="#57606a">hex text,</text>
+  <text x="446.25" y="94" text-anchor="middle" font-size="13" fill="#57606a">unreadable</text>
+  <line x1="521.5" y1="67" x2="543.5" y2="67" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="547.5" y="24" width="142.5" height="86" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+  <text x="618.75" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Same user,</text>
+  <text x="618.75" y="72" text-anchor="middle" font-size="14" fill="#1f2328">same PC</text>
+  <text x="618.75" y="94" text-anchor="middle" font-size="13" fill="#57606a">gets token back</text>
+</svg>

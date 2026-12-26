@@ -5,13 +5,24 @@ pubDate: 2027-01-24T08:00:00+05:30
 tags: ["postgresql", "docker", "testing"]
 ---
 
-> **How I checked this:** Tested twice with the `postgres:16-alpine` image. The explanation of why it happens is my reading of the image entrypoint, not a test.
+> **How I checked this:** Tested twice with the `postgres:16-alpine` image. The explanation of why it happens is my reading of the image entrypoint, not a test. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** In the official `postgres` image, `pg_isready` over the Unix socket succeeds while the init scripts still run. Use `pg_isready -h 127.0.0.1` so that the check goes through TCP.
 
 For my experiments I start a throwaway PostgreSQL in Docker and wait until it is ready. The obvious wait is
 `pg_isready`. It has a trap: in the official image it can say "ready" before the init scripts have finished, so a script
 that needs the objects from them can run too early. I measured it.
+
+## Words to know first
+
+- **Container:** a ready-to-run package of a program, started with Docker.
+- **Init script:** a script that the Postgres image runs once, on the first start, to set up the database.
+- **Unix socket and TCP:** two ways to connect. A socket is a local door on the same machine. TCP is the network way that most clients use.
+- **Health check:** a command that tells whether the program is ready for work.
+
+![At 0 seconds the container starts. At about 2.5 seconds a temporary server is up and the socket check already says ready. The init script keeps running until about 6.7 seconds. Then the real server listens on TCP and the TCP check says ready.](/images/pg-isready-before-init-scripts-finish/timeline.svg)
+
+*Picture 1: the times are from my two runs, 2.5 s and 6.7 s.*
 
 ## The experiment
 
@@ -61,6 +72,10 @@ docker run -d --name pg -e POSTGRES_PASSWORD=lab \
 With a health check, `docker inspect --format '{{.State.Health.Status}}' pg` reports `healthy` when the check
 passes. With Docker Compose, the same command goes in the `healthcheck` of the service, and other services can wait for
 it with `depends_on` and `condition: service_healthy`.
+
+![The command pg_isready with no host uses the Unix socket and said ready at about 2.5 seconds, which is too early. The command pg_isready with the host 127.0.0.1 uses TCP and said ready at about 6.7 seconds, when clients can really connect.](/images/pg-isready-before-init-scripts-finish/socket-or-tcp.svg)
+
+*Picture 2: make the check go through the same door as the clients.*
 
 ## Takeaways
 

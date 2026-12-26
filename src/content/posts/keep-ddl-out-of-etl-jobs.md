@@ -5,7 +5,7 @@ pubDate: 2027-01-09T08:00:00+05:30
 tags: ["etl", "postgresql", "architecture"]
 ---
 
-> **How I checked this:** An opinion, with one test: the permission test ran on PostgreSQL 16 in Docker.
+> **How I checked this:** An opinion, with one test: the permission test ran on PostgreSQL 16 in Docker. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** Give an ETL job a database role without DDL rights. A missing column then fails with `column ... does not exist`, and `CREATE TABLE` fails with `permission denied for schema public`, instead of the job quietly changing the schema.
 
@@ -15,6 +15,17 @@ depend on, and this is my argument.
 
 This is an opinion post. The only measured part is the last section, where I checked what a database does when the job
 has no right to change the schema.
+
+## Words to know first
+
+- **ETL job:** a program that extracts data, transforms it and loads it into a database.
+- **DDL and DML:** DDL statements change the structure (`CREATE TABLE`, `ALTER TABLE`). DML statements change the rows (`INSERT`, `UPDATE`).
+- **Role:** a database account with its own permissions.
+- **Schema drift:** the real tables slowly stop matching what the team thinks they are.
+
+![Left: the job creates tables itself, the types are guessed from the data, nobody reviews the change and the tables drift. Right: a migration role changes the tables after a pull request review, and the job role only reads and writes rows, so a missing column is an error.](/images/keep-ddl-out-of-etl-jobs/who-owns-the-schema.svg)
+
+*Picture 1: two owners of the schema, only one of them is reviewed.*
 
 ## Why I do not want the job to own the schema
 
@@ -52,6 +63,10 @@ alter table orders add column extra text;             ERROR:  must be owner of t
 Normal work succeeds. A column that the migration has not added yet fails with a clear message. The job cannot create
 or alter anything, even if a library tries to. The error names the column, so the person who reads the job's log knows
 what to fix and where.
+
+![Inserting a row into the existing table worked. Inserting into a column that does not exist failed with column does not exist. Creating a table failed with permission denied for schema public. Altering the table failed with must be owner of table orders.](/images/keep-ddl-out-of-etl-jobs/what-the-etl-role-got.svg)
+
+*Picture 2: the results of the permission test on PostgreSQL 16.*
 
 ## When I would allow it
 

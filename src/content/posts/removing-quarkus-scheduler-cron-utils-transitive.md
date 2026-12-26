@@ -5,7 +5,7 @@ pubDate: 2027-01-02T08:00:00+05:30
 tags: ["quarkus", "maven", "java"]
 ---
 
-> **How I checked this:** Tested with Maven and the Quarkus 4.0.2 BOM in a small project. I did not run `dependency:analyze`.
+> **How I checked this:** Tested with Maven and the Quarkus 4.0.2 BOM in a small project. I did not run `dependency:analyze`. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** The `cron-utils` library came into the project through `quarkus-scheduler`. After the extension was removed, the compile failed with `package com.cronutils.model does not exist`. Declare `com.cronutils:cron-utils` directly if your code imports it.
 
@@ -14,6 +14,17 @@ that had nothing to do with scheduling: it used a cron expression class. The cla
 that I never declared. It was there only because the scheduler extension pulled it in.
 
 This is a transitive dependency problem, and Maven can show it in one command. I rebuilt it in a small project.
+
+## Words to know first
+
+- **Dependency:** a library that your project needs. You list it in `pom.xml`.
+- **Transitive dependency:** a library that you did not list, which comes along because another dependency needs it.
+- **BOM (bill of materials):** a list of tested library versions. Quarkus publishes one, so you can leave the version out.
+- **Compile error:** Java refuses to build because it cannot find a class that your code imports.
+
+![Your project lists quarkus-scheduler. That extension and its sub-modules depend on cron-utils 9.2.1, so cron-utils is on your classpath even though you never listed it.](/images/removing-quarkus-scheduler-cron-utils-transitive/where-cron-utils-came-from.svg)
+
+*Picture 1: the chain that dependency:tree showed.*
 
 ## Reproduce it
 
@@ -51,6 +62,10 @@ The class compiles, even though my `pom.xml` never mentions `cron-utils`.
 ```
 
 The compile passed, and the tree shows `com.cronutils:cron-utils:jar:9.2.1:compile` as a direct dependency.
+
+![With quarkus-scheduler the code that imports the cron-utils class CronType compiles. After the extension is removed the same code fails with: package com.cronutils.model does not exist.](/images/removing-quarkus-scheduler-cron-utils-transitive/before-and-after-removing.svg)
+
+*Picture 2: the code did not change, the classpath did.*
 
 ## The rule I take from it
 

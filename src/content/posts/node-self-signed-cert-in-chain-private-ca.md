@@ -5,7 +5,7 @@ pubDate: 2027-01-03T08:00:00+05:30
 tags: ["nodejs", "tls", "networking"]
 ---
 
-> **How I checked this:** Tested with Node 22.22.2, a local HTTPS server and a throwaway CA. I had no real inspecting proxy, and I did not test `--use-system-ca` against a CA in the system store.
+> **How I checked this:** Tested with Node 22.22.2, a local HTTPS server and a throwaway CA. I had no real inspecting proxy, and I did not test `--use-system-ca` against a CA in the system store. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** The Node error `SELF_SIGNED_CERT_IN_CHAIN` means that the chain of the server ends in a CA that Node does not trust. Trust that CA with `NODE_EXTRA_CA_CERTS` or `tls.setDefaultCACertificates`, and do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`.
 
@@ -15,6 +15,17 @@ its own CA, which companies often do when they inspect TLS traffic, the OS trust
 
 I could not reproduce a real inspecting proxy. What I could do is build the same situation locally: a throwaway CA, a
 server certificate signed by it, an HTTPS server, and Node 22.22.2 as the client.
+
+## Words to know first
+
+- **HTTPS and TLS:** the lock icon in your browser. The server proves who it is with a certificate.
+- **Certificate:** a digital ID card for a server, signed by someone who vouches for it.
+- **CA (certificate authority):** the organization that signs certificates. A company can run its own private CA.
+- **Trust store:** the list of CAs that a program trusts. Browsers use the list of the operating system. Node uses its own list.
+
+![The server certificate is signed by a private company CA. Node checks its own list of trusted CAs and does not find that CA, so it stops with the error SELF_SIGNED_CERT_IN_CHAIN.](/images/node-self-signed-cert-in-chain-private-ca/why-node-stops.svg)
+
+*Picture 1: the chain ends at a CA that Node does not know.*
 
 ## The error and what it means
 
@@ -60,6 +71,10 @@ tls.setDefaultCACertificates([...tls.getCACertificates("default"), ca]);
 **3. `--use-system-ca`.** Node 22.22.2 accepts this flag, which makes it read the operating system's store. I confirmed
 that the flag exists, but I did not test it against a CA in the store, so check it on your own machine before you rely
 on it.
+
+![Set the environment variable NODE_EXTRA_CA_CERTS, or call tls.setDefaultCACertificates in code, or try the --use-system-ca flag, which exists but was not tested here. Do not set NODE_TLS_REJECT_UNAUTHORIZED to 0, because that switches the check off.](/images/node-self-signed-cert-in-chain-private-ca/trust-the-ca.svg)
+
+*Picture 2: trust the specific CA, never "everything".*
 
 ## The one to avoid
 

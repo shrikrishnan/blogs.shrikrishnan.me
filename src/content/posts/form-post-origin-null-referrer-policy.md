@@ -5,12 +5,24 @@ pubDate: 2027-01-01T08:00:00+05:30
 tags: ["http", "security", "browsers"]
 ---
 
-> **How I checked this:** Tested in Chromium 159 only, with a small local server. Other browsers were not tested.
+> **How I checked this:** Tested in Chromium 159 only, with a small local server. Other browsers were not tested. The diagrams are simplified pictures of what I measured.
 
 **Short answer:** A same-origin form POST sends `Origin: null` when the page is served with `Referrer-Policy: no-referrer`. Use `Referrer-Policy: same-origin` for pages that post to their own site, or accept `Sec-Fetch-Site: same-origin` in the check.
 
 A page of mine showed a consent button. The server rejected the click with `403 Forbidden Origin`, although the form
 posted to the same host it came from. The cause was a security header that I had added on purpose.
+
+## Words to know first
+
+- **HTTP header:** extra information that travels with every request or answer, such as who is asking.
+- **Origin:** a header that tells the server which site a request comes from, for example `http://127.0.0.1:PORT`.
+- **Referrer-Policy:** a header from the server that tells the browser how much about the previous page it may reveal.
+- **CSRF check:** server code that refuses requests that another site made in your name. Mine compared `Origin` with the server's own host.
+- **403:** the status code for "forbidden".
+
+![With the default policy the browser sends Origin http://127.0.0.1:PORT, the server check matches and answers 200. With Referrer-Policy no-referrer the browser sends Origin null, the server check does not match and answers 403.](/images/form-post-origin-null-referrer-policy/origin-two-policies.svg)
+
+*Picture 1: the same form, one header changes what the server receives.*
 
 ## The setup
 
@@ -51,6 +63,10 @@ the real checks as well.
 
 I would not accept `Origin: null` as valid. That value is also sent by sandboxed frames and some redirects, which are
 cases a CSRF guard should keep out.
+
+![Fix 1: use Referrer-Policy same-origin on pages that post to their own site. Fix 2: also accept Sec-Fetch-Site same-origin in the check, as an extra signal and not as a login.](/images/form-post-origin-null-referrer-policy/origin-fixes.svg)
+
+*Picture 2: two fixes.*
 
 ## Takeaways
 
