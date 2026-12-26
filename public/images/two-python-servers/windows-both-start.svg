@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">What happened on Windows: both servers start</title>
+    <desc id="d">Step 1: Server A starts and gets port 8770. Step 2: Server B starts and also gets
+        port 8770, with no warning. Then 20 requests to port 8770 arrive. In my run, Server A
+        answered all 20. Server B was running but received none.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a" />
+        </marker>
+    </defs>
+    <rect x="1" y="1" width="718" height="468" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <rect x="30" y="30" width="210" height="75" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="135" y="60" text-anchor="middle" font-size="14" fill="#57606a">Step 1</text>
+    <text x="135" y="85" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Server
+        A starts</text>
+    <line x1="244" y1="67" x2="396" y2="67" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <text x="320" y="55" text-anchor="middle" font-size="14" fill="#1f2328">asks for port 8770</text>
+    <rect x="400" y="30" width="290" height="75" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="545" y="73" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">OK.
+        Port 8770 is yours.</text>
+
+    <rect x="30" y="125" width="210" height="75" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="135" y="155" text-anchor="middle" font-size="14" fill="#57606a">Step 2</text>
+    <text x="135" y="180" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Server
+        B starts</text>
+    <line x1="244" y1="162" x2="396" y2="162" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <text x="320" y="150" text-anchor="middle" font-size="14" fill="#1f2328">asks for port 8770</text>
+    <rect x="400" y="125" width="290" height="75" rx="10" fill="#fff8c5" stroke="#bf8700"
+        stroke-width="2" />
+    <text x="545" y="158" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">OK as
+        well.</text>
+    <text x="545" y="183" text-anchor="middle" font-size="16" fill="#1f2328">Nothing warns you.</text>
+
+    <line x1="30" y1="226" x2="690" y2="226" stroke="#d0d7de" stroke-width="1.5" />
+    <text x="30" y="252" font-size="16" font-weight="600" fill="#1f2328">Then requests arrive:</text>
+
+    <rect x="30" y="290" width="170" height="70" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="115" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">20
+        requests</text>
+    <text x="115" y="341" text-anchor="middle" font-size="14" fill="#57606a">to port 8770</text>
+
+    <line x1="204" y1="312" x2="376" y2="296" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <line x1="204" y1="340" x2="376" y2="374" stroke="#57606a" stroke-width="2"
+        stroke-dasharray="6 5" marker-end="url(#arrow)" />
+
+    <rect x="380" y="268" width="310" height="60" rx="10" fill="#ddf4ff" stroke="#0969da"
+        stroke-width="2" />
+    <text x="535" y="304" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Server
+        A answers all 20</text>
+    <rect x="380" y="346" width="310" height="60" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" stroke-dasharray="6 5" />
+    <text x="535" y="382" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">Server
+        B: running, gets none</text>
+
+    <text x="360" y="442" text-anchor="middle" font-size="14" fill="#57606a">In my run Server A
+        answered all of them. Windows does not promise this order.</text>
+</svg>
