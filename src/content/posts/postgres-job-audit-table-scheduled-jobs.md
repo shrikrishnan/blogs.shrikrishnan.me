@@ -1,0 +1,104 @@
+---
+title: "A small audit table for scheduled jobs: status, counts, errors"
+description: "One table answers 'did last night's job run?': status, timings, a JSONB summary of counts and an error message. The four queries I run on it."
+pubDate: 2027-01-20T08:00:00+05:30
+tags: ["postgresql", "observability", "scheduled-jobs"]
+---
+
+"Did the nightly job run, and did it do anything?" is a question that I used to answer by searching logs. Logs rotate,
+they are noisy, and a job that never started leaves nothing to search for. A small table in the database that the job
+already uses answers the question with a query, and it also keeps the answer for months.
+
+## The table
+
+```sql
+create table job_audit (
+  id             bigserial primary key,
+  job            text        not null,
+  started_at     timestamptz not null,
+  finished_at    timestamptz,
+  status         text        not null check (status in ('started', 'finished', 'failed')),
+  result_summary jsonb,
+  error_message  text
+);
+```
+
+The job writes a `started` row when it begins, and updates it to `finished` or `failed` at the end. `result_summary`
+holds a flat JSON object of counts, such as `{"selected":120,"inserted":118,"skipped":2}`. A `jsonb` column fits here,
+because every job has its own counters and you do not want a new column for each. Keep the values to plain numbers,
+so they can be summed.
+
+## The queries
+
+I filled the table with four runs on PostgreSQL 16: two runs of `nightly-sync`, a failed `cleanup` 25 hours ago, and a
+`cleanup` that started an hour ago and never ended.
+
+**The latest run of each job:**
+
+```sql
+select distinct on (job) job, status,
+       round(extract(epoch from now() - started_at) / 3600) as hours_ago,
+       finished_at - started_at as took
+from job_audit
+order by job, started_at desc;
+```
+
+```text
+     job      |  status  | hours_ago |   took
+--------------+----------+-----------+----------
+ cleanup      | started  |         1 |
+ nightly-sync | finished |         2 | 00:00:35
+```
+
+**Jobs with no finished run in the last 24 hours** (the alert query):
+
+```sql
+select j.job
+from (select distinct job from job_audit) j
+where not exists (
+  select 1 from job_audit a
+  where a.job = j.job and a.status = 'finished' and a.started_at > now() - interval '24 hours');
+```
+
+```text
+   job
+---------
+ cleanup
+```
+
+**Runs that started and never ended**, older than 30 minutes:
+
+```sql
+select job, status, round(extract(epoch from now() - started_at) / 60) as minutes_ago
+from job_audit
+where status = 'started' and started_at < now() - interval '30 minutes';
+```
+
+```text
+   job   | status  | minutes_ago
+---------+---------+-------------
+ cleanup | started |          60
+```
+
+**Totals from the JSON counts:**
+
+```sql
+select job, sum((result_summary->>'inserted')::int) as inserted, count(*) as runs
+from job_audit where status = 'finished' group by job;
+```
+
+```text
+     job      | inserted | runs
+--------------+----------+------
+ nightly-sync |      118 |    2
+```
+
+## Why it is worth the table
+
+- The second query is an alert that does not depend on a log pattern. It also catches the job that never started, which
+  no log line can.
+- A `started` row without a finish is a crash or a hang, and the third query finds it.
+- Zero is a result too. The second run of `nightly-sync` above inserted 0 rows, and the row proves that the job ran and
+  found nothing. Without it, "nothing happened" and "it did not run" look the same.
+- Do not put secrets, personal data or whole payloads in `error_message` or the summary. Counts and short messages are
+  enough.
