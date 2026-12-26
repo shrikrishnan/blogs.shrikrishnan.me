@@ -20,7 +20,7 @@
         data</text>
     <text x="115" y="205" text-anchor="middle" font-size="14" fill="#57606a">browser, curl, your app</text>
 
-    <line x1="204" y1="172" x2="354" y2="172" stroke="#57606a" stroke-width="2.5"
+    <line x1="204" y1="172" x2="350" y2="172" stroke="#57606a" stroke-width="2.5"
         marker-end="url(#arrow)" />
     <text x="279" y="146" text-anchor="middle" font-size="15" fill="#1f2328">Request for</text>
     <text x="279" y="164" text-anchor="middle" font-size="15" fill="#1f2328">port 8770</text>
