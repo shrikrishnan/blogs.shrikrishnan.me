@@ -9,7 +9,8 @@ const HOST = 'blogs.shrikrishnan.me';
 const SITE = `https://${HOST}`;
 // The key is public by design: it must also be served as /<key>.txt (see public/).
 const KEY = '17e27daf49aa4ec3b3f6642659f0b781';
-const WINDOW_HOURS = 26;
+// Shorter than a day, so the 08:05 run does not send yesterday's post again; long enough for a delayed run.
+const WINDOW_HOURS = 20;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dryRun = process.argv.includes('--dry-run');
