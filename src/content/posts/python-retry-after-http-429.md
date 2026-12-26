@@ -57,10 +57,12 @@ requests seen by the server: 3, total time 2.1s
 gaps between requests: [1.0, 1.0]
 ```
 
-The gaps between the requests match the header. The other branches of the helper, checked directly:
+The gaps between the requests match the header. The other branches of the helper, checked directly (for the date form I
+built a date 3 seconds ahead of the current time, and the helper waited 2.1 s because the date is rounded to whole
+seconds):
 
 ```text
-date form: 'Sat, 26 Dec 2026 11:21:32 GMT' -> 2.1 s        (the date was 3 s ahead when I made it)
+date form: 'Sat, 26 Dec 2026 11:21:32 GMT' -> 2.1 s
 no header, attempts 0..4 -> [1.0, 2.0, 4.0, 8.0, 16.0]
 huge value capped: 30.0 s
 ```
