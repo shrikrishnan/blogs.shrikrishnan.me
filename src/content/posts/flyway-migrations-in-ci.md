@@ -5,6 +5,8 @@ pubDate: 2027-01-10T08:00:00+05:30
 tags: ["flyway", "postgresql", "ci-cd"]
 ---
 
+> **How I checked this:** Tested. The script ran against five cases in a throwaway Git repository. The pipeline snippet was not run.
+
 On a team with many branches, two people pick the next migration number on the same day. Flyway reports it when the
 second one runs, on a shared database, after the merge. That is the wrong place and the wrong time. The check below
 runs on the pull request instead.

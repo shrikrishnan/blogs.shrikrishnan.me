@@ -43,6 +43,8 @@ tags: [${tags.map((tag) => JSON.stringify(tag)).join(', ')}]
 draft: true
 ---
 
+> **How I checked this:** TODO: say what you ran and on what, and what you did not test.
+
 ## What I learned
 
 ## Why it matters

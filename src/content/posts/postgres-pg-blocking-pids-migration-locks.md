@@ -5,6 +5,8 @@ pubDate: 2026-12-31T08:00:00+05:30
 tags: ["postgresql", "database", "migrations"]
 ---
 
+> **How I checked this:** Tested on my laptop with PostgreSQL 16.16 in Docker. `SET LOCAL lock_timeout` follows the PostgreSQL documentation; I ran plain `SET` in `psql` and did not run it through a migration tool.
+
 A migration that adds one column looks harmless, and most of the time it is. The bad day is when the table has a
 long-running transaction open. The `ALTER TABLE` waits for it, and then every query that arrives after the `ALTER`
 waits too. I reproduced the whole chain on a local PostgreSQL 16.16 so I can recognise it quickly next time.

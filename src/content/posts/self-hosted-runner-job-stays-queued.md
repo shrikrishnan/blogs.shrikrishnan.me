@@ -5,6 +5,8 @@ pubDate: 2027-01-07T08:00:00+05:30
 tags: ["github-actions", "ci-cd"]
 ---
 
+> **How I checked this:** From the GitHub documentation. I did not set up a runner for this post.
+
 The job sits in "Queued" and nothing else happens. There is no error, because from GitHub's side nothing is wrong: it
 is waiting for a runner that matches. Most of the time the cause is one of four things.
 
