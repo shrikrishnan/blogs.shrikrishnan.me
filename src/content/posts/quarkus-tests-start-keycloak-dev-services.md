@@ -7,6 +7,8 @@ tags: ["quarkus", "testing", "keycloak"]
 
 > **How I checked this:** From the Quarkus documentation. Not reproduced, so check the property names against your Quarkus version.
 
+**Short answer:** With `quarkus-oidc` on the classpath and no `quarkus.oidc.auth-server-url`, Quarkus Dev Services starts a Keycloak container in dev and test mode. Turn it off with `quarkus.keycloak.devservices.enabled=false`, or test with `@TestSecurity`.
+
 A Quarkus test run can start a Keycloak container that nobody asked for. There may be no Keycloak anywhere in the test
 code and the tests are slow, or fail where Docker is not available. The reason is a feature that is on by default.
 

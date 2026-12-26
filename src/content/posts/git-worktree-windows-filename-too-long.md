@@ -7,6 +7,8 @@ tags: ["git", "windows"]
 
 > **How I checked this:** Tested with Git 2.49.0 for Windows. I could not reproduce a failure when deleting the folder.
 
+**Short answer:** `git worktree add` fails with `Filename too long` on Windows when a file path is longer than 260 characters. Run it with `git -c core.longpaths=true`, or use a shorter parent folder.
+
 `git worktree add` is the quick way to check out a second branch without disturbing the first. In a deep folder on
 Windows, it failed halfway through the checkout. The error is old and well known, but I wanted to see exactly what
 Git does, what it leaves behind, and what fixes it.

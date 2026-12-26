@@ -7,6 +7,8 @@ tags: ["github-actions", "ci-cd", "cron"]
 
 > **How I checked this:** From the GitHub documentation, quoted. Not reproduced.
 
+**Short answer:** The GitHub Actions `schedule` trigger uses UTC, can start late, runs only on the default branch, and is switched off after 60 days without activity in a public repository.
+
 This blog publishes scheduled posts with a daily workflow, so I read the rules for the `schedule` trigger more carefully
 than I usually do. These are the points that decide whether a scheduled job does what you think, with the quotes from
 the GitHub documentation. I did not wait for any of these to happen. The post is based on the documentation.

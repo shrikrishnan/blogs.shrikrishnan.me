@@ -7,6 +7,8 @@ tags: ["postgresql", "docker", "testing"]
 
 > **How I checked this:** Tested twice with the `postgres:16-alpine` image. The explanation of why it happens is my reading of the image entrypoint, not a test.
 
+**Short answer:** In the official `postgres` image, `pg_isready` over the Unix socket succeeds while the init scripts still run. Use `pg_isready -h 127.0.0.1` so that the check goes through TCP.
+
 For my experiments I start a throwaway PostgreSQL in Docker and wait until it is ready. The obvious wait is
 `pg_isready`. It has a trap: in the official image it can say "ready" before the init scripts have finished, so a script
 that needs the objects from them can run too early. I measured it.

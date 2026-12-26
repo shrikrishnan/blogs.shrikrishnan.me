@@ -7,6 +7,8 @@ tags: ["postgresql", "observability", "scheduled-jobs"]
 
 > **How I checked this:** Tested on PostgreSQL 16 in Docker, with sample data.
 
+**Short answer:** Record each run of a scheduled job in a table with a status, timestamps and a JSONB `result_summary`. Then `distinct on (job)` gives the latest run, and a `not exists` query finds the jobs without a finished run.
+
 "Did the nightly job run, and did it do anything?" is a question that I used to answer by searching logs. Logs rotate,
 they are noisy, and a job that never started leaves nothing to search for. A small table in the database that the job
 already uses answers the question with a query, and it also keeps the answer for months.

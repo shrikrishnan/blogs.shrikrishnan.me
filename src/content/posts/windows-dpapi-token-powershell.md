@@ -7,6 +7,8 @@ tags: ["powershell", "windows", "security"]
 
 > **How I checked this:** Tested on my Windows laptop with PowerShell 7.7.1 and Windows PowerShell 5.1. Decrypting from another user or another computer was not tested; that part is from the documentation.
 
+**Short answer:** `ConvertFrom-SecureString` without a key encrypts with Windows DPAPI, so only the same user on the same computer can decrypt the result. It keeps a token out of plain text, but not from code that runs as you.
+
 A small tool of mine needs an API token. The easy place for it is a settings file, in plain text, which then ends up in
 a backup, a screenshot or a pull request. Windows has a built-in way to avoid that for desktop tools: DPAPI, the data
 protection API. PowerShell exposes it through `ConvertFrom-SecureString`.

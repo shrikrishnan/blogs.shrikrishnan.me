@@ -1,11 +1,13 @@
 ---
-title: "Why a job waits forever on a self-hosted runner"
+title: "Job stays queued on a self-hosted runner: labels to check"
 description: "A job with runs-on labels only starts on a runner that has every label. The checks I do when a self-hosted runner job stays queued."
 pubDate: 2027-01-07T08:00:00+05:30
 tags: ["github-actions", "ci-cd"]
 ---
 
 > **How I checked this:** From the GitHub documentation. I did not set up a runner for this post.
+
+**Short answer:** A job stays queued on a self-hosted runner when no online runner has all the labels in `runs-on`, or when the runner is not available to the repository. Compare the labels one by one, then check that a matching runner is online, in the right runner group and not busy.
 
 The job sits in "Queued" and nothing else happens. There is no error, because from GitHub's side nothing is wrong: it
 is waiting for a runner that matches. Most of the time the cause is one of four things.

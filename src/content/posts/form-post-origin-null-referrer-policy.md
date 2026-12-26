@@ -7,6 +7,8 @@ tags: ["http", "security", "browsers"]
 
 > **How I checked this:** Tested in Chromium 159 only, with a small local server. Other browsers were not tested.
 
+**Short answer:** A same-origin form POST sends `Origin: null` when the page is served with `Referrer-Policy: no-referrer`. Use `Referrer-Policy: same-origin` for pages that post to their own site, or accept `Sec-Fetch-Site: same-origin` in the check.
+
 A page of mine showed a consent button. The server rejected the click with `403 Forbidden Origin`, although the form
 posted to the same host it came from. The cause was a security header that I had added on purpose.
 

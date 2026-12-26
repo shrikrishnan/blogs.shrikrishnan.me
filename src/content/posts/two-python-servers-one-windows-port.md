@@ -7,6 +7,8 @@ tags: ["python", "windows", "networking"]
 
 > **How I checked this:** Tested on my Windows laptop with Python 3.12.10. `SO_EXCLUSIVEADDRUSE` was not tested.
 
+**Short answer:** On Windows, `SO_REUSEADDR` lets a second socket bind a port that is already in use, and the Python `HTTPServer` class turns it on by default. Set `allow_reuse_address = False` on Windows and the second server fails with error 10048 instead of silently starting.
+
 I restarted a small local Python tool, and the old version kept answering. No error, no "address already in use". The
 new process had started and printed its banner. It simply never received a request.
 

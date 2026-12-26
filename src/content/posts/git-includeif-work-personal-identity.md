@@ -7,6 +7,8 @@ tags: ["git", "windows", "configuration"]
 
 > **How I checked this:** Tested with Git 2.49.0 for Windows and five path patterns.
 
+**Short answer:** Use `[includeIf "gitdir:..."]` with the path that `git rev-parse --absolute-git-dir` reports, end the pattern with `/`, and use `gitdir/i:` on Windows. Check the result with `git config --show-origin user.email`.
+
 If you commit to work and personal repositories from one machine, one of them will one day carry the wrong e-mail
 address. Git can choose the identity by the folder that the repository is in, with a conditional include in the global
 configuration. It works well, once the path pattern is right, and the ways that it goes wrong are silent: Git does not

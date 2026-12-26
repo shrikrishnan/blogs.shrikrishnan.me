@@ -7,6 +7,8 @@ tags: ["github-actions", "ci-cd"]
 
 > **How I checked this:** From the GitHub documentation. Not reproduced, so test the snippets in a scratch repository first.
 
+**Short answer:** Events that are created with `GITHUB_TOKEN` do not start new workflow runs, except `workflow_dispatch` and `repository_dispatch`. So a release that a workflow creates does not trigger a workflow on `release: published`. Start the next workflow explicitly, or use a GitHub App token.
+
 A pattern that looks obvious: workflow A builds an artifact and creates a GitHub release. Workflow B has
 `on: release: types: [published]` and uploads or deploys the artifact. In practice, B never starts when A creates the
 release. I lost time on this, and the cause is one sentence in the GitHub documentation.

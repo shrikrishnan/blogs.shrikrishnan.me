@@ -7,6 +7,8 @@ tags: ["nodejs", "tls", "networking"]
 
 > **How I checked this:** Tested with Node 22.22.2, a local HTTPS server and a throwaway CA. I had no real inspecting proxy, and I did not test `--use-system-ca` against a CA in the system store.
 
+**Short answer:** The Node error `SELF_SIGNED_CERT_IN_CHAIN` means that the chain of the server ends in a CA that Node does not trust. Trust that CA with `NODE_EXTRA_CA_CERTS` or `tls.setDefaultCACertificates`, and do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`.
+
 A tool that worked in the browser and in `curl` failed in Node with `SELF_SIGNED_CERT_IN_CHAIN`. The browser uses the
 operating system's certificate store, and Node, by default, uses its own bundled list of public CAs. When a network adds
 its own CA, which companies often do when they inspect TLS traffic, the OS trusts it and Node does not.
