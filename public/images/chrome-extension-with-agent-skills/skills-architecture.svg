@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">Agent skills as a system</title>
+    <desc id="d">A request goes to the agent. The agent picks skills by their description and loads
+        them in three steps: name and description always, the SKILL.md body when a skill is picked,
+        and references or scripts only when the steps need them. The agent uses tools to change the
+        repository. Tests and screenshots check the result and send it back to the agent.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a" />
+        </marker>
+    </defs>
+    <rect x="1" y="1" width="718" height="402" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <rect x="30" y="24" width="210" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2" />
+    <text x="135" y="47" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Request</text>
+    <text x="135" y="68" text-anchor="middle" font-size="13" fill="#57606a">one change at a time</text>
+    <line x1="135" y1="82" x2="135" y2="106" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+
+    <rect x="30" y="112" width="210" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2" />
+    <text x="135" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Agent</text>
+    <text x="135" y="156" text-anchor="middle" font-size="13" fill="#57606a">picks skills by description</text>
+    <line x1="242" y1="140" x2="282" y2="140" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+    <line x1="135" y1="170" x2="135" y2="194" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+
+    <rect x="290" y="24" width="400" height="232" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2" />
+    <text x="490" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Skills in .agents/skills/</text>
+    <rect x="310" y="64" width="360" height="52" rx="8" fill="#ffffff" stroke="#d4a72c" />
+    <text x="326" y="86" font-size="14" font-weight="600" fill="#1f2328">1  name + description</text>
+    <text x="326" y="106" font-size="13" fill="#57606a">always in view, for every installed skill</text>
+    <rect x="310" y="128" width="360" height="52" rx="8" fill="#ffffff" stroke="#d4a72c" />
+    <text x="326" y="150" font-size="14" font-weight="600" fill="#1f2328">2  SKILL.md body</text>
+    <text x="326" y="170" font-size="13" fill="#57606a">loaded when a request matches</text>
+    <rect x="310" y="192" width="360" height="52" rx="8" fill="#ffffff" stroke="#d4a72c" />
+    <text x="326" y="214" font-size="14" font-weight="600" fill="#1f2328">3  references/, scripts/, guide search</text>
+    <text x="326" y="234" font-size="13" fill="#57606a">read only when the steps point to them</text>
+
+    <rect x="30" y="200" width="210" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2" />
+    <text x="135" y="223" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Tools</text>
+    <text x="135" y="244" text-anchor="middle" font-size="13" fill="#57606a">edit, terminal, browser</text>
+    <line x1="135" y1="258" x2="135" y2="282" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+
+    <rect x="30" y="288" width="210" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2" />
+    <text x="135" y="311" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Repository</text>
+    <text x="135" y="332" text-anchor="middle" font-size="13" fill="#57606a">code + skills-lock.json</text>
+    <line x1="242" y1="316" x2="282" y2="316" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+
+    <rect x="290" y="288" width="400" height="56" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2" />
+    <text x="490" y="311" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Checks</text>
+    <text x="490" y="332" text-anchor="middle" font-size="13" fill="#57606a">node --test + headless Edge screenshots</text>
+
+    <path d="M 490 346 V 374 H 14 V 140 H 26" fill="none" stroke="#57606a" stroke-width="2"
+        stroke-dasharray="6 5" marker-end="url(#arrow)" />
+    <text x="252" y="392" text-anchor="middle" font-size="13" fill="#57606a">results go back to the agent</text>
+</svg>
