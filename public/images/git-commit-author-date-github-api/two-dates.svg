@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">One commit, two dates</title>
+    <desc id="d">A commit has an author date and a committer date. ScalerHub sets the author date to
+        when the
+        solution was accepted on Scaler, and the committer date to when it was synced.</desc>
+    <rect x="1" y="1" width="718" height="168" rx="12" fill="#ffffff" stroke="#d0d7de" />
+    <text x="30" y="38" font-size="16" font-weight="600" fill="#1f2328">Add Two Sum (Arrays, Easy)</text>
+    <rect x="30" y="56" width="320" height="88" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="190" y="84" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Author
+        date</text>
+    <text x="190" y="108" text-anchor="middle" font-size="14" fill="#1f2328">20 Dec 2026, 21:14</text>
+    <text x="190" y="130" text-anchor="middle" font-size="13" fill="#57606a">when it was accepted on
+        Scaler</text>
+    <rect x="370" y="56" width="320" height="88" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="530" y="84" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">Committer
+        date</text>
+    <text x="530" y="108" text-anchor="middle" font-size="14" fill="#1f2328">30 Dec 2026, 15:55</text>
+    <text x="530" y="130" text-anchor="middle" font-size="13" fill="#57606a">when it was synced</text>
+</svg>
