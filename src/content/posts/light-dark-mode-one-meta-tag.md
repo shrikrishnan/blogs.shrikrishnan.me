@@ -5,7 +5,7 @@ pubDate: 2027-01-28T08:00:00+05:30
 tags: ["css", "browsers", "chrome-extensions"]
 ---
 
-> **How I checked this:** Built for the popup and settings page of ScalerHub, my Chrome extension, and checked with headless Edge screenshots in light and dark mode. The meta tag test below ran in Edge on Windows on 30 December 2026. The diagram is a simplified picture of how the pieces connect.
+> **How I checked this:** Built for the popup and settings page of GreenTick, my Chrome extension, and checked with headless Edge screenshots in light and dark mode. The meta tag test below ran in Edge on Windows on 30 December 2026. The diagram is a simplified picture of how the pieces connect.
 
 **Short answer:** Write every colour as `light-dark(light, dark)`, let the `<meta name="color-scheme">` tag be the only switch, and copy its value into the CSS `color-scheme` property with two `:has()` rules. Store the choice only when it is Light or Dark, and apply it from a small script in `<head>` before the first paint.
 

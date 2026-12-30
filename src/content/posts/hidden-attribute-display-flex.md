@@ -5,7 +5,7 @@ pubDate: 2027-01-29T08:00:00+05:30
 tags: ["css", "browsers", "debugging"]
 ---
 
-> **How I checked this:** Measured with a small test page in headless Edge on Windows, 30 December 2026. The bug itself happened in the popup of ScalerHub, my Chrome extension. The diagram is a simplified picture of the CSS cascade.
+> **How I checked this:** Measured with a small test page in headless Edge on Windows, 30 December 2026. The bug itself happened in the popup of GreenTick, my Chrome extension. The diagram is a simplified picture of the CSS cascade.
 
 **Short answer:** `hidden` only works through a `display: none` rule in the browser's own stylesheet. Any `display` rule in your stylesheet, such as `display: flex`, wins over it. Add `[hidden] { display: none !important; }` once, at the top of your CSS.
 
