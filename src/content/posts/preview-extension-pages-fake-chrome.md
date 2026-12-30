@@ -5,7 +5,7 @@ pubDate: 2027-02-01T08:00:00+05:30
 tags: ["chrome-extensions", "testing", "browsers"]
 ---
 
-> **How I checked this:** The preview page below is the one I ran against the popup of ScalerHub, my Chrome extension, on Windows with Python and Edge on 30 December 2026. The two screenshots in this post came out of it. The diagram is a simplified picture of the steps.
+> **How I checked this:** The preview page below is the one I ran against the popup of GreenTick, my Chrome extension, on Windows with Python and Edge on 30 December 2026. The two screenshots in this post came out of it. The diagram is a simplified picture of the steps.
 
 **Short answer:** Serve the extension folder from a local web server. Write a preview page that defines a fake `window.chrome` with test data, then loads the real page's markup and script module. Point headless Edge at the preview page to get screenshots in light and dark mode.
 
@@ -77,7 +77,7 @@ other states, for example `configured: false` for the "Connect GitHub" view.
 ## Taking the pictures
 
 ```powershell
-python -m http.server 8795 --bind 127.0.0.1 --directory C:\github.com\scaler-hub
+python -m http.server 8795 --bind 127.0.0.1 --directory C:\github.com\greentick-scaler
 
 msedge --headless=new --blink-settings=preferredColorScheme=1 --window-size=500,420 `
   --screenshot=popup-light.png http://127.0.0.1:8795/preview/popup.html
@@ -87,7 +87,7 @@ msedge --headless=new --force-dark-mode --window-size=500,420 `
 
 `preferredColorScheme=1` asks for light, `--force-dark-mode` for dark. These are the two pictures that came out:
 
-![The ScalerHub popup in light mode: repository link, 128 synced, 0 waiting, last synced 12 minutes ago, and two sync buttons.](/images/preview-extension-pages-fake-chrome/popup-light.png)
+![The GreenTick popup in light mode: repository link, 128 synced, 0 waiting, last synced 12 minutes ago, and two sync buttons.](/images/preview-extension-pages-fake-chrome/popup-light.png)
 
 *Picture 2: light mode, from the preview page.*
 

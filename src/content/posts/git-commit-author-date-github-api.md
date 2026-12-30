@@ -5,11 +5,11 @@ pubDate: 2027-01-30T08:00:00+05:30
 tags: ["git", "api"]
 ---
 
-> **How I checked this:** The two dates were shown with a commit in a scratch Git repository on Windows, 30 December 2026. The API call is the one in ScalerHub, my Chrome extension that saves Scaler Academy solutions to GitHub. The diagram is a simplified picture of one commit.
+> **How I checked this:** The two dates were shown with a commit in a scratch Git repository on Windows, 30 December 2026. The API call is the one in GreenTick, my Chrome extension that saves Scaler Academy solutions to GitHub. The diagram is a simplified picture of one commit.
 
 **Short answer:** A commit has an author date and a committer date. When you create a commit through GitHub's Git Data API, send `author` and `committer` objects with a `name`, an `email` and a `date`. Put the time the work was done in `author.date` and the current time in `committer.date`.
 
-ScalerHub commits a solution to GitHub when Scaler accepts it. A sync can happen days later, for example when you
+GreenTick commits a solution to GitHub when Scaler accepts it. A sync can happen days later, for example when you
 use "Sync all solved problems" for the first time. Without any extra work, all those commits say "today". The history
 then shows when the extension ran, not when you solved anything.
 
@@ -44,7 +44,7 @@ CommitDate: Wed Dec 30 15:55:11 2026 +0530
 
 ## The same through the GitHub API
 
-ScalerHub never clones the repository. It builds the commit with the Git Data API, and the commit call accepts both
+GreenTick never clones the repository. It builds the commit with the Git Data API, and the commit call accepts both
 people with their dates:
 
 ```js
@@ -59,7 +59,7 @@ await this.request('POST', `/repos/${owner}/${repo}/git/commits`, {
 ```
 
 When you send an `author` object, it needs a `name` and an `email` as well as the `date`. Leave both objects out and
-GitHub uses the signed-in user and the current time, which is what ScalerHub did before.
+GitHub uses the signed-in user and the current time, which is what GreenTick did before.
 
 The name and email come from the signed-in account, with its no-reply address:
 

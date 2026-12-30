@@ -1,15 +1,15 @@
 ---
 title: "Building a Chrome extension with agent skills"
-description: "How I built ScalerHub, a Chrome extension, with four agent skills: the setup seen as a system, how to install the same skills, and every source I used."
+description: "How I built GreenTick, a Chrome extension, with four agent skills: the setup seen as a system, how to install the same skills, and every source I used."
 pubDate: 2027-01-26T08:00:00+05:30
 tags: ["chrome-extensions", "ai-agents", "github-copilot"]
 ---
 
-> **How I checked this:** Everything below happened while building ScalerHub in GitHub Copilot in VS Code, on Windows with Node.js 22, in December 2026. The install commands are the ones I ran, and the skill details come from the installed files and `skills-lock.json`. All links in the references were opened on 30 December 2026. The diagrams are simplified pictures of how the work went.
+> **How I checked this:** Everything below happened while building GreenTick in GitHub Copilot in VS Code, on Windows with Node.js 22, in December 2026. The install commands are the ones I ran, and the skill details come from the installed files and `skills-lock.json`. All links in the references were opened on 30 December 2026. The diagrams are simplified pictures of how the work went.
 
 **Short answer:** Install the skills into the extension's repository with `npx`, then ask the agent for one change at a time. Each skill is a folder of written rules that the agent reads before it writes code. Four of them did most of the design and review work on my extension.
 
-ScalerHub is a small Chrome extension. When Scaler Academy accepts one of my solutions, it commits the code, the problem
+GreenTick is a small Chrome extension. When Scaler Academy accepts one of my solutions, it commits the code, the problem
 statement, the topic and the difficulty to a GitHub repository. It also syncs multiple-choice answers and links to
 project repositories.
 
@@ -36,7 +36,7 @@ and dark mode, error messages, the icon. That is where agent skills helped, and 
 
 ## The four skills
 
-| Skill                                         | From               | What it decided in ScalerHub                                             |
+| Skill                                         | From               | What it decided in GreenTick                                             |
 | --------------------------------------------- | ------------------ | ------------------------------------------------------------------------ |
 | `chrome-extensions`                           | Google Chrome team | Manifest V3 rules, real icon files, state in storage, not in the worker  |
 | `modern-web-guidance`                         | Google Chrome team | Dark mode, accessible status messages, forms, the theme switch           |
@@ -115,7 +115,7 @@ if (stored === 'light' || stored === 'dark') meta.content = stored;
 - **web-design-guidelines:** I ran it as a review of the finished pages. It found `...` instead of `…`, numbers that
   jumped as they changed (fixed with `tabular-nums`), a Sign out button with no confirmation, and errors that said
   what went wrong but not what to do. "GitHub 401" became "Your GitHub sign-in expired or the token is invalid. Sign
-  in again in ScalerHub settings."
+  in again in GreenTick settings."
 - **taste skills:** The old popup had three stat boxes and two equally loud green buttons. Now it shows the actions
   that fit the current tab, one green button per view, and plain counts such as "128 synced, 0 waiting". The settings page
   shows what is true ("Private, branch main") with a Change button, instead of always showing an empty form.
@@ -173,7 +173,7 @@ If you think in backend terms, every piece has a familiar twin:
 The four skills also show the three ways a skill can hold its knowledge. When you choose or write one, pick on
 purpose:
 
-| Where the rules live            | Example in ScalerHub                                                                                         | Trade-off                                                        |
+| Where the rules live            | Example in GreenTick                                                                                         | Trade-off                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Files inside the skill folder   | `chrome-extensions`, the taste skills                                                                         | Works offline, fixed by the lock file, stale until you update   |
 | A pinned copy of upstream rules | `web-design-guidelines` bundles Vercel's rules file and names the exact upstream commit and its SHA-256 hash | The same rules on every review; you decide when to move forward |
@@ -183,7 +183,7 @@ purpose:
 
 This is the order I would follow next time, for any front-end project, not only a Chrome extension.
 
-1. **List the jobs, not the tools.** For ScalerHub the jobs were platform rules (Manifest V3), web platform features
+1. **List the jobs, not the tools.** For GreenTick the jobs were platform rules (Manifest V3), web platform features
    (CSS, accessibility, forms), a review, and layout and wording. One skill per job. Two skills for the same job give
    the agent advice that conflicts.
 2. **Find one skill per job, close to the source.** [skills.sh](https://skills.sh/) lists skills by publisher
@@ -198,14 +198,14 @@ This is the order I would follow next time, for any front-end project, not only 
 6. **Work in small requests and check every change.** Tests for logic, screenshots for anything you can see.
 7. **Update on purpose.** Re-run the install command when you want newer rules. The new commit shows up as a change
    in `skills-lock.json`, so an update is reviewed like any other dependency bump.
-8. **Write a skill for the rules only your project knows.** While building ScalerHub I learned things no public skill
+8. **Write a skill for the rules only your project knows.** While building GreenTick I learned things no public skill
    covers. This is the skill I would add next. Because `.agents/` is ignored in my repository, it would go in
    `.github/skills/scaler-api/SKILL.md`, which VS Code also reads, so it is committed with the code:
 
 ```markdown
 ---
 name: scaler-api
-description: Rules for reading Scaler Academy data in ScalerHub. Use when changing content.js, submissions, problem data or Maxwell projects.
+description: Rules for reading Scaler Academy data in GreenTick. Use when changing content.js, submissions, problem data or Maxwell projects.
 ---
 
 # Scaler API rules

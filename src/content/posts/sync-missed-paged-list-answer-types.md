@@ -5,11 +5,11 @@ pubDate: 2027-01-31T08:00:00+05:30
 tags: ["api", "debugging", "chrome-extensions"]
 ---
 
-> **How I checked this:** The counts come from Scaler Academy's problem list for my own account, read on 30 December 2026 through the same API that ScalerHub, my Chrome extension, uses. Nothing was written to Scaler. The diagram shows those counts.
+> **How I checked this:** The counts come from Scaler Academy's problem list for my own account, read on 30 December 2026 through the same API that GreenTick, my Chrome extension, uses. Nothing was written to Scaler. The diagram shows those counts.
 
 **Short answer:** Count what the source has, grouped by type, and compare it with what you handle. Then check whether each list you read is paged. In my case, 187 of 682 solved problems were of two answer types that the sync ignored, and the list of submissions came in pages of which only the first was read.
 
-ScalerHub saves accepted Scaler Academy solutions to a GitHub repository. It worked for every problem I tried. The
+GreenTick saves accepted Scaler Academy solutions to a GitHub repository. It worked for every problem I tried. The
 question I had not asked was: "every problem of which kind?"
 
 ## Words to know first

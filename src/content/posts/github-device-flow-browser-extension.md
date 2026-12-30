@@ -5,11 +5,11 @@ pubDate: 2027-01-27T08:00:00+05:30
 tags: ["chrome-extensions", "oauth", "security"]
 ---
 
-> **How I checked this:** The code runs in ScalerHub, my Chrome extension that saves Scaler Academy solutions to GitHub. The GitHub answers below are real, captured on 30 December 2026 with a code that I did not approve and let expire. The diagram is a simplified picture of the flow.
+> **How I checked this:** The code runs in GreenTick, my Chrome extension that saves Scaler Academy solutions to GitHub. The GitHub answers below are real, captured on 30 December 2026 with a code that I did not approve and let expire. The diagram is a simplified picture of the flow.
 
 **Short answer:** Ask GitHub for a device code with only your OAuth app's client ID, show the user the short code, open `github.com/login/device`, and poll the token endpoint at the interval GitHub gives you. No client secret is involved, so nothing secret ships inside the extension.
 
-The first version of ScalerHub asked users to create a personal access token and paste it into the settings page.
+The first version of GreenTick asked users to create a personal access token and paste it into the settings page.
 It worked, but it is a lot to ask: find the token page, choose the right permissions, copy, paste. VS Code and the
 GitHub CLI do it differently. You click "Sign in", type a short code on github.com, and you are done. That is the
 OAuth device flow, and a browser extension can use it too.
@@ -66,7 +66,7 @@ and GitHub asks you to poll no more often than every 5 seconds.
 
 ## Step 2: let the user approve
 
-ScalerHub shows the code with an **Open GitHub** button. The button copies the code to the clipboard and opens the
+GreenTick shows the code with an **Open GitHub** button. The button copies the code to the clipboard and opens the
 approval page in a new tab:
 
 ```js
@@ -120,7 +120,7 @@ which ends the loop at the next turn.
   user's repositories, private ones included. Say so on the settings page. If that is too broad, a GitHub App with
   per-repository access also supports the device flow, and a fine-grained personal access token is a manual
   alternative.
-- **Where the token lives.** ScalerHub keeps it in `chrome.storage.local`, which only the extension can read but which
+- **Where the token lives.** GreenTick keeps it in `chrome.storage.local`, which only the extension can read but which
   is not encrypted on disk. Sign out removes it, and the settings page links to GitHub's page for revoking the app
   completely.
 

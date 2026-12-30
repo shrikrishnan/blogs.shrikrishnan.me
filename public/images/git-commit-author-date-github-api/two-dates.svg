@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-labelledby="t d"
     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
     <title id="t">One commit, two dates</title>
-    <desc id="d">A commit has an author date and a committer date. ScalerHub sets the author date to
+    <desc id="d">A commit has an author date and a committer date. GreenTick sets the author date to
         when the
         solution was accepted on Scaler, and the committer date to when it was synced.</desc>
     <rect x="1" y="1" width="718" height="168" rx="12" fill="#ffffff" stroke="#d0d7de" />
