@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">Two ways to publish a GitHub Pages site</title>
+    <desc id="d">Deploy from a branch: a push to main starts GitHub's own pages build and deployment
+        workflow, which runs Jekyll and publishes to the CDN. GitHub Actions: a push or a daily
+        schedule
+        starts your workflow, a build job makes the files, and a deploy job in the github-pages
+        environment publishes them to the same CDN.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a" />
+        </marker>
+    </defs>
+    <rect x="1" y="1" width="718" height="230" rx="12" fill="#ffffff" stroke="#d0d7de" />
+
+    <text x="20" y="28" font-size="14" font-weight="600" fill="#1f2328">Deploy from a branch
+        (greentick-site)</text>
+    <rect x="20" y="40" width="150" height="60" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="95" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Push to
+        main</text>
+    <text x="95" y="85" text-anchor="middle" font-size="12" fill="#57606a">files as written</text>
+    <line x1="172" y1="70" x2="194" y2="70" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <rect x="196" y="40" width="150" height="60" rx="10" fill="#fff8c5" stroke="#bf8700"
+        stroke-width="2" />
+    <text x="271" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">GitHub's
+        workflow</text>
+    <text x="271" y="85" text-anchor="middle" font-size="12" fill="#57606a">Jekyll, unless .nojekyll</text>
+    <line x1="348" y1="70" x2="370" y2="70" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <rect x="372" y="40" width="150" height="60" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="447" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Pages
+        artifact</text>
+    <text x="447" y="85" text-anchor="middle" font-size="12" fill="#57606a">about 53 s end to end</text>
+    <line x1="524" y1="70" x2="546" y2="70" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <rect x="548" y="40" width="150" height="60" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="623" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Pages
+        CDN</text>
+    <text x="623" y="85" text-anchor="middle" font-size="12" fill="#57606a">max-age=600</text>
+
+    <text x="20" y="138" font-size="14" font-weight="600" fill="#1f2328">GitHub Actions workflow
+        (blog)</text>
+    <rect x="20" y="150" width="150" height="60" rx="10" fill="#f6f8fa" stroke="#8c959f"
+        stroke-width="2" />
+    <text x="95" y="175" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Push
+        or schedule</text>
+    <text x="95" y="195" text-anchor="middle" font-size="12" fill="#57606a">main, daily cron</text>
+    <line x1="172" y1="180" x2="194" y2="180" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <rect x="196" y="150" width="150" height="60" rx="10" fill="#ddf4ff" stroke="#0969da"
+        stroke-width="2" />
+    <text x="271" y="175" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Build
+        job</text>
+    <text x="271" y="195" text-anchor="middle" font-size="12" fill="#57606a">Astro, date filter</text>
+    <line x1="348" y1="180" x2="370" y2="180" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <rect x="372" y="150" width="150" height="60" rx="10" fill="#ddf4ff" stroke="#0969da"
+        stroke-width="2" />
+    <text x="447" y="175" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Deploy
+        job</text>
+    <text x="447" y="195" text-anchor="middle" font-size="12" fill="#57606a">github-pages, main only</text>
+    <line x1="524" y1="180" x2="546" y2="180" stroke="#57606a" stroke-width="2.5"
+        marker-end="url(#arrow)" />
+    <rect x="548" y="150" width="150" height="60" rx="10" fill="#dafbe1" stroke="#1a7f37"
+        stroke-width="2" />
+    <text x="623" y="175" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Pages
+        CDN</text>
+    <text x="623" y="195" text-anchor="middle" font-size="12" fill="#57606a">same edge, same rules</text>
+</svg>
