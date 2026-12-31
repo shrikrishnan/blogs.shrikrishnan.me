@@ -118,8 +118,9 @@ The trade-off: `A` records hard-code GitHub's addresses into your zone. If GitHu
 the zone, whereas a CNAME follows automatically. A subdomain is the lower-maintenance choice. That is one reason new
 projects of mine go on subdomains.
 
-While writing this I also noticed that my apex has the four `A` records and **no `AAAA` records**, so IPv6-only
-clients cannot reach it. The four `AAAA` values are in the GitHub documentation. Adding them is on my list.
+While writing this I also noticed that my apex had the four `A` records and **no `AAAA` records**, so IPv6-only
+clients could not reach it. The four `AAAA` values are in the GitHub documentation. I added them on 31 December, and
+the name server returned all four a minute later.
 
 ## Order matters: configure GitHub first, then DNS
 
@@ -135,8 +136,11 @@ domain. The same gap opens later if I delete the repository or switch Pages off 
 Two defences, both from the docs:
 
 - **Verify the domain on your GitHub account.** You add a TXT record named `_github-pages-challenge-<user>.<domain>`.
-  After that, only your repositories can use the domain and its immediate subdomains. I checked mine while writing
-  this: the TXT record does not exist yet, so my domain is not verified. That is the next thing I will fix.
+  After that, only your repositories can use the domain and its immediate subdomains. When I checked mine while
+  writing this, the TXT record did not exist, so the domain was not verified. On 31 December I added the domain under
+  **Settings → Pages → Verified domains**, created the TXT record with the value GitHub showed, waited until the
+  name server returned it (under a minute), and clicked **Verify**: "Successfully verified shrikrishnan.me". The docs
+  add: "To make sure your custom domain remains verified, keep the TXT record in your domain's DNS configuration."
 - **No wildcard records** such as `*.shrikrishnan.me`. The docs warn that a wildcard is a takeover risk even on a
   verified domain, because verification only covers immediate subdomains.
 
@@ -213,6 +217,20 @@ fine, but `https://www.shrikrishnan.me` failed the certificate check (curl exit 
 for the site covered only `shrikrishnan.me`. GitHub had never seen a correct `www` record, so it never added `www` to
 the certificate. I deleted the old record, so the name server now answers `shrikrishnan.github.io`, and then re-saved
 the custom domain to start GitHub's check again.
+
+Fixing the record did not fix the certificate on its own. Re-saving the domain changed nothing, and neither did
+removing and re-adding the custom domain (the site stayed up during both). GitHub's health check, which you can call
+yourself, agreed that `www` was now correct:
+
+```powershell
+gh api repos/shrikrishnan/shrikrishnan.me/pages/health   # the first call answers 202 while the check runs; call again
+# alt_domain: host www.shrikrishnan.me, is_valid true, is_cname_to_github_user_domain true,
+#             is_https_eligible true, https_error peer_failed_verification
+```
+
+The certificate still listed only `shrikrishnan.me` when I wrote this. GitHub issues certificates in the
+background, so the second lesson is: **point `www` at `<user>.github.io` before the first certificate is issued.**
+Repairing it afterwards depends on GitHub issuing a new certificate.
 
 The lesson: **a registrar's dashboard shows what you saved, and the authoritative name server shows what is live.**
 When they differ, the name server is right.

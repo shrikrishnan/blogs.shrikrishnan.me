@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" role="img" aria-labelledby="t d"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <title id="t">How a new blog post gets into Google</title>
+    <desc id="d">The post goes live with the daily build. Google discovers the URL through links or the
+        sitemap, crawls it, and indexes it. Request indexing in Search Console puts the URL straight into
+        the crawl queue.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a" />
+        </marker>
+    </defs>
+    <rect x="1" y="1" width="718" height="194" rx="12" fill="#ffffff" stroke="#d0d7de" />
+    <rect x="20" y="24" width="150" height="64" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="2" />
+    <text x="95" y="50" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Live</text>
+    <text x="95" y="72" text-anchor="middle" font-size="12" fill="#57606a">daily build</text>
+    <line x1="172" y1="56" x2="194" y2="56" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+    <rect x="196" y="24" width="150" height="64" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="2" />
+    <text x="271" y="50" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Discovered</text>
+    <text x="271" y="72" text-anchor="middle" font-size="12" fill="#57606a">links, RSS, sitemap</text>
+    <line x1="348" y1="56" x2="370" y2="56" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+    <rect x="372" y="24" width="150" height="64" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2" />
+    <text x="447" y="50" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Crawled</text>
+    <text x="447" y="72" text-anchor="middle" font-size="12" fill="#57606a">Googlebot fetches it</text>
+    <line x1="524" y1="56" x2="546" y2="56" stroke="#57606a" stroke-width="2.5" marker-end="url(#arrow)" />
+    <rect x="548" y="24" width="150" height="64" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2" />
+    <text x="623" y="50" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Indexed</text>
+    <text x="623" y="72" text-anchor="middle" font-size="12" fill="#57606a">can appear in results</text>
+
+    <rect x="196" y="122" width="326" height="52" rx="10" fill="#ffffff" stroke="#bf8700" stroke-width="2"
+        stroke-dasharray="6 4" />
+    <text x="359" y="144" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">Request indexing (Search Console)</text>
+    <text x="359" y="164" text-anchor="middle" font-size="12" fill="#57606a">adds the URL to a priority crawl queue</text>
+    <path d="M 447 122 L 447 92" stroke="#bf8700" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+</svg>
